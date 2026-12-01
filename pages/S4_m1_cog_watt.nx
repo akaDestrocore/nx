@@ -213,6 +213,7 @@ on b3.down:
   //page S1_anasayfa
   play 0,0,0
   delay=120
+  repo USER_VALUE.val,53
   printh 65 04 0D 01 FF FF FF
 
 on b4.down:

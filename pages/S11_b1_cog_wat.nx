@@ -45,13 +45,6 @@ on S11_b1_cog_wat.load:
     p1.pic=@pic(picture-0053)
     p18.pic=@pic(picture-0053)
   }
-  if(5==S13_b1_cog_mod.USER_MODE.val)
-  {
-    sys1=gLimit.b_cg_strt_max.val
-    covx gLimit.b_cg_strt_max.val,t5.txt,0,0
-    p1.pic=@pic(picture-0049)
-    p18.pic=@pic(picture-0049)
-  }
   if(USER_VALUE.val<0)
   {
     USER_VALUE.val=0
@@ -198,6 +191,7 @@ on b2.down:
   //page S1_anasayfa
   play 0,0,0
   delay=120
+  repo USER_VALUE.val,89
   printh 65 0B 0C 01 FF FF FF
 
 on b3.down:

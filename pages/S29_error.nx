@@ -182,6 +182,7 @@ on tm0.timer:
     wepo rtc0,162
     wepo rtc3,166
     wepo rtc4,170
+    tm0.en=0
   }
   if(t0.txt=="ERROR-04")
   {

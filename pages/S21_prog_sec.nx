@@ -273,9 +273,9 @@ on b1.down:
     {
       S4_m1_cog_watt.USER_VALUE.val=10
     }
-    if(S4_m1_cog_watt.USER_VALUE.val>120)
+    if(S4_m1_cog_watt.USER_VALUE.val>gLimit.m_cg_cont_max.val)
     {
-      S4_m1_cog_watt.USER_VALUE.val=120
+      S4_m1_cog_watt.USER_VALUE.val=gLimit.m_cg_cont_max.val
     }
     wepo S4_m1_cog_watt.USER_VALUE.val,53
     S2_m1_cut_watt.n2.val=S4_m1_cog_watt.USER_VALUE.val
@@ -323,9 +323,9 @@ on b1.down:
     {
       S8_m2_cog_watt.USER_VALUE.val=10
     }
-    if(S8_m2_cog_watt.USER_VALUE.val>120)
+    if(S8_m2_cog_watt.USER_VALUE.val>gLimit.m_cg_cont_max.val)
     {
-      S8_m2_cog_watt.USER_VALUE.val=120
+      S8_m2_cog_watt.USER_VALUE.val=gLimit.m_cg_cont_max.val
     }
     wepo S8_m2_cog_watt.USER_VALUE.val,69
     S6_m2_cut_watt.n2.val=S8_m2_cog_watt.USER_VALUE.val
@@ -348,9 +348,9 @@ on b1.down:
     {
       S10_b1_cut_wat.USER_VALUE.val=10
     }
-    if(S10_b1_cut_wat.USER_VALUE.val>200)
+    if(S10_b1_cut_wat.USER_VALUE.val>gLimit.b_cut_cut_max.val)
     {
-      S10_b1_cut_wat.USER_VALUE.val=200
+      S10_b1_cut_wat.USER_VALUE.val=gLimit.b_cut_cut_max.val
     }
     wepo S10_b1_cut_wat.USER_VALUE.val,81
     S1_anasayfa.n6.val=S10_b1_cut_wat.USER_VALUE.val
@@ -367,15 +367,15 @@ on b1.down:
     {
       S12_b1_cut_mod.USER_MODE.val=4
     }
-    if(2==S12_b1_cut_mod.USER_MODE.val&&0==gFeatures.b2_cut_scissor.val)
+    if(2==S12_b1_cut_mod.USER_MODE.val&&0==gFeatures.b1_cut_scissor.val)
     {
       S12_b1_cut_mod.USER_MODE.val=1
     }
-    if(3==S12_b1_cut_mod.USER_MODE.val&&0==gFeatures.b2_cut_bivapo.val)
+    if(3==S12_b1_cut_mod.USER_MODE.val&&0==gFeatures.b1_cut_bivapo.val)
     {
       S12_b1_cut_mod.USER_MODE.val=1
     }
-    if(4==S12_b1_cut_mod.USER_MODE.val&&0==gFeatures.b2_cut_birezo.val)
+    if(4==S12_b1_cut_mod.USER_MODE.val&&0==gFeatures.b1_cut_birezo.val)
     {
       S12_b1_cut_mod.USER_MODE.val=1
     }
@@ -385,9 +385,9 @@ on b1.down:
     {
       S11_b1_cog_wat.USER_VALUE.val=10
     }
-    if(S11_b1_cog_wat.USER_VALUE.val>150)
+    if(S11_b1_cog_wat.USER_VALUE.val>gLimit.b_cg_std_max.val)
     {
-      S11_b1_cog_wat.USER_VALUE.val=150
+      S11_b1_cog_wat.USER_VALUE.val=gLimit.b_cg_std_max.val
     }
     wepo S11_b1_cog_wat.USER_VALUE.val,89
     S10_b1_cut_wat.n2.val=S11_b1_cog_wat.USER_VALUE.val
@@ -410,9 +410,9 @@ on b1.down:
     {
       S14_b2_cut_wat.USER_VALUE.val=10
     }
-    if(S14_b2_cut_wat.USER_VALUE.val>200)
+    if(S14_b2_cut_wat.USER_VALUE.val>gLimit.b_cut_cut_max.val)
     {
-      S14_b2_cut_wat.USER_VALUE.val=200
+      S14_b2_cut_wat.USER_VALUE.val=gLimit.b_cut_cut_max.val
     }
     wepo S14_b2_cut_wat.USER_VALUE.val,97
     S1_anasayfa.n4.val=S14_b2_cut_wat.USER_VALUE.val
@@ -447,9 +447,9 @@ on b1.down:
     {
       S15_b2_cog_wat.USER_VALUE.val=10
     }
-    if(S15_b2_cog_wat.USER_VALUE.val>350)
+    if(S15_b2_cog_wat.USER_VALUE.val>gLimit.b_cg_lig_max.val)
     {
-      S15_b2_cog_wat.USER_VALUE.val=350
+      S15_b2_cog_wat.USER_VALUE.val=gLimit.b_cg_lig_max.val
     }
     wepo S15_b2_cog_wat.USER_VALUE.val,105
     S14_b2_cut_wat.n2.val=S15_b2_cog_wat.USER_VALUE.val
