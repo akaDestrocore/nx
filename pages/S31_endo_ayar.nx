@@ -1,4 +1,11 @@
 on S31_endo_ayar.load:
+  // Kalmış olan değerleri at
+  cut1arti.en=0
+  cut1eksi.en=0
+  CUT_KADEME.val=cutguc1.val
+  COAG_KADEME.val=coagguc1.val
+  CUT_SURE.val=cutsure1.val
+  COAG_SURE.val=coagsure1.val
   if(S3_m1_cut_mod.USER_MODE.val==5)
   {
     t1.txt="POLYPECTOMY"
@@ -208,6 +215,12 @@ on b7.up:
   cut1arti.en=0
 
 on b8.down:
+  cut1arti.en=0
+  cut1eksi.en=0
+  CUT_KADEME.val=cutguc1.val
+  COAG_KADEME.val=coagguc1.val
+  CUT_SURE.val=cutsure1.val
+  COAG_SURE.val=coagsure1.val
   page S3_m1_cut_mod
 
 on b9.down:
