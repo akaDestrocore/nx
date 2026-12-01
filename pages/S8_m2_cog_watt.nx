@@ -86,22 +86,6 @@ on S8_m2_cog_watt.load:
   {
     p10.pic=@pic(picture-0025)
   }
-  if(5==S7_m2_cut_mod.USER_MODE.val)
-  {
-    p10.pic=@pic(picture-0028)
-  }
-  if(6==S7_m2_cut_mod.USER_MODE.val)
-  {
-    p10.pic=@pic(picture-0029)
-  }
-  if(11==S7_m2_cut_mod.USER_MODE.val)
-  {
-    p10.pic=@pic(picture-0031)
-  }
-  if(12==S7_m2_cut_mod.USER_MODE.val)
-  {
-    p10.pic=@pic(picture-0027)
-  }
 
 on S8_m2_cog_watt.loadend:
   play 0,0,0

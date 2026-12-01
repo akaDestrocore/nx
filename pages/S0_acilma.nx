@@ -487,6 +487,7 @@ on S0_acilma.load:
     {
       wepo va2.val,sys0
     }
+    wepo va0.val,41
     wepo va1.val,45
     wepo va0.val,49
     wepo va1.val,53
@@ -505,6 +506,10 @@ on S0_acilma.load:
     wepo va0.val,101
     wepo va0.val,400
     wepo va0.val,404
+    wepo va0.val,408
+    wepo va0.val,412
+    wepo 3,416
+    wepo 10,420
     wepo 100,37
     dims=100
   }
@@ -559,7 +564,7 @@ on S0_acilma.load:
   // bi1coag watt
   repo S11_b1_cog_wat.USER_VALUE.val,89
   S1_anasayfa.n7.val=S11_b1_cog_wat.USER_VALUE.val
-  S11_b1_cog_wat.n1.val=S11_b1_cog_wat.USER_VALUE.val
+  S11_b1_cog_wat.n1.val=S10_b1_cut_wat.USER_VALUE.val
   S11_b1_cog_wat.n2.val=S11_b1_cog_wat.USER_VALUE.val
   S12_b1_cut_mod.n2.val=S11_b1_cog_wat.USER_VALUE.val
   S13_b1_cog_mod.n2.val=S11_b1_cog_wat.USER_VALUE.val

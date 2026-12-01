@@ -14,6 +14,8 @@ on S16_b2_cut_mod.load:
   // birezo
   vis p13,gFeatures.b2_cut_birezo.val
   vis t4,gFeatures.b2_cut_birezo.val
+  // -------------------------------------
+  basilan_mod.val=USER_MODE.val
   // ============================================================
   //                        BIPOLAR2 CUT
   // ============================================================
@@ -41,15 +43,15 @@ on S16_b2_cut_mod.load:
   // ============================================================
   //                        BIPOLAR2 COAG MOD
   // ============================================================
-  if(1==S17_b2_cog_mod.USER_MODE.val)
+  if(6==S17_b2_cog_mod.USER_MODE.val)
   {
     p18.pic=@pic(picture-0056)
   }
-  if(2==S17_b2_cog_mod.USER_MODE.val)
+  if(7==S17_b2_cog_mod.USER_MODE.val)
   {
     p18.pic=@pic(picture-0057)
   }
-  if(3==S17_b2_cog_mod.USER_MODE.val)
+  if(8==S17_b2_cog_mod.USER_MODE.val)
   {
     p18.pic=@pic(picture-0058)
   }

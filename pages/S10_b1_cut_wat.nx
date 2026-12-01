@@ -81,19 +81,15 @@ on S10_b1_cut_wat.load:
   }
   if(2==S13_b1_cog_mod.USER_MODE.val)
   {
-    p18.pic=@pic(picture-0054)
+    p18.pic=@pic(picture-0055)
   }
   if(3==S13_b1_cog_mod.USER_MODE.val)
   {
-    p18.pic=@pic(picture-0055)
+    p18.pic=@pic(picture-0049)
   }
   if(4==S13_b1_cog_mod.USER_MODE.val)
   {
     p18.pic=@pic(picture-0053)
-  }
-  if(5==S13_b1_cog_mod.USER_MODE.val)
-  {
-    p18.pic=@pic(picture-0049)
   }
 
 on S10_b1_cut_wat.loadend:
