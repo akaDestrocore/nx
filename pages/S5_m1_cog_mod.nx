@@ -18,6 +18,7 @@ on S5_m1_cog_mod.load:
   vis p14,gFeatures.m1_coag_fulgur.val
   vis t9,gFeatures.m1_coag_fulgur.val
   // -------------------------------------
+  basilan_mod.val=USER_MODE.val
   n1.val=S2_m1_cut_watt.USER_VALUE.val
   // ============================================================
   //                        MONO1 COAG MOD

@@ -25,6 +25,8 @@ on S3_m1_cut_mod.load:
   vis t7,gFeatures.m1_cut_resec1.val
   vis p21,gFeatures.m1_cut_resec2.val
   vis t8,gFeatures.m1_cut_resec2.val
+  // -------------------------------------
+  basilan_mod.val=USER_MODE.val
   // ============================================================
   //                        MONO1 CUT
   // ============================================================
@@ -153,11 +155,10 @@ on S3_m1_cut_mod.loadend:
   play 0,0,0
 
 on p7.down:
+  play 0,0,0
   basilan_mod.val=1
   p10.pic=@pic(picture-0023)
   n1.val=gLimit.m_cut_cut_max.val
-  play 0,0,0
-  delay=120
   // ============================================================
   //                        DİL
   // ============================================================
@@ -165,17 +166,17 @@ on p7.down:
   {
     t16.txt="Maks.Watt"
   }
-  if(S0_acilma.dil.val==0)//ingilizce
+  if(S0_acilma.dil.val==2)//ingilizce
   {
     t16.txt="Max.Watt"
   }
+  delay=120
 
 on p9.down:
+  play 0,0,0
   basilan_mod.val=2
   p10.pic=@pic(picture-0024)
   n1.val=gLimit.m_cut_bl1_max.val
-  play 0,0,0
-  delay=120
   // ============================================================
   //                        DİL
   // ============================================================
@@ -183,17 +184,17 @@ on p9.down:
   {
     t16.txt="Maks.Watt"
   }
-  if(S0_acilma.dil.val==0)//ingilizce
+  if(S0_acilma.dil.val==2)//ingilizce
   {
     t16.txt="Max.Watt"
   }
+  delay=120
 
 on p12.down:
+  play 0,0,0
   basilan_mod.val=3
   p10.pic=@pic(picture-0026)
   n1.val=gLimit.m_cut_bl2_max.val
-  play 0,0,0
-  delay=120
   // ============================================================
   //                        DİL
   // ============================================================
@@ -201,17 +202,17 @@ on p12.down:
   {
     t16.txt="Maks.Watt"
   }
-  if(S0_acilma.dil.val==0)//ingilizce
+  if(S0_acilma.dil.val==2)//ingilizce
   {
     t16.txt="Max.Watt"
   }
+  delay=120
 
 on p13.down:
+  play 0,0,0
   basilan_mod.val=4
   p10.pic=@pic(picture-0025)
   n1.val=gLimit.m_cut_bl3_max.val
-  play 0,0,0
-  delay=120
   // ============================================================
   //                        DİL
   // ============================================================
@@ -219,16 +220,16 @@ on p13.down:
   {
     t16.txt="Maks.Watt"
   }
-  if(S0_acilma.dil.val==0)//ingilizce
+  if(S0_acilma.dil.val==2)//ingilizce
   {
     t16.txt="Max.Watt"
   }
+  delay=120
 
 on p14.down:
   basilan_mod.val=5
   p10.pic=@pic(picture-0028)
-  n1.val=gLimit.m_cut_pol_max.val/50
-  printh 65 03 0C 01 FF FF FF
+  n1.val=gLimit.m_cut_pol_max.val/gLimit.pol_cut_mul.val
   // ============================================================
   //                        DİL
   // ============================================================
@@ -236,16 +237,16 @@ on p14.down:
   {
     t16.txt="Seviye"
   }
-  if(S0_acilma.dil.val==0)//ingilizce
+  if(S0_acilma.dil.val==2)//ingilizce
   {
     t16.txt="Level"
   }
+  printh 65 03 0C 01 FF FF FF
 
 on p15.down:
   basilan_mod.val=6
   p10.pic=@pic(picture-0033)
-  n1.val=gLimit.m_cut_pap_max.val/30
-  printh 65 03 12 01 FF FF FF
+  n1.val=gLimit.m_cut_pap_max.val/gLimit.pap_cut_mul.val
   // ============================================================
   //                        DİL
   // ============================================================
@@ -253,17 +254,17 @@ on p15.down:
   {
     t16.txt="Seviye"
   }
-  if(S0_acilma.dil.val==0)//ingilizce
+  if(S0_acilma.dil.val==2)//ingilizce
   {
     t16.txt="Level"
   }
+  printh 65 03 12 01 FF FF FF
 
 on p20.down:
+  play 0,0,0
   basilan_mod.val=11
   p10.pic=@pic(picture-0031)
   n1.val=gLimit.m_cut_res1_max.val
-  play 0,0,0
-  delay=120
   // ============================================================
   //                        DİL
   // ============================================================
@@ -271,17 +272,17 @@ on p20.down:
   {
     t16.txt="Maks.Watt"
   }
-  if(S0_acilma.dil.val==0)//ingilizce
+  if(S0_acilma.dil.val==2)//ingilizce
   {
     t16.txt="Max.Watt"
   }
+  delay=120
 
 on p21.down:
+  play 0,0,0
   basilan_mod.val=12
   p10.pic=@pic(picture-0027)
   n1.val=gLimit.m_cut_res2_max.val
-  play 0,0,0
-  delay=120
   // ============================================================
   //                        DİL
   // ============================================================
@@ -289,10 +290,11 @@ on p21.down:
   {
     t16.txt="Maks.Watt"
   }
-  if(S0_acilma.dil.val==0)//ingilizce
+  if(S0_acilma.dil.val==2)//ingilizce
   {
     t16.txt="Max.Watt"
   }
+  delay=120
 
 on b0.down:
   //page S1_anasayfa

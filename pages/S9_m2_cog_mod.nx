@@ -17,8 +17,11 @@ on S9_m2_cog_mod.load:
   // fulguration
   vis p14,gFeatures.m2_coag_fulgur.val
   vis t9,gFeatures.m2_coag_fulgur.val
+  // -------------------------------------
+  n1.val=S6_m2_cut_watt.USER_VALUE.val
+  basilan_mod.val=USER_MODE.val
   // ============================================================
-  //                        MONO2COAGMOD
+  //                        MONO2 COAG MOD
   // ============================================================
   if(1==USER_MODE.val)
   {

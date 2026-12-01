@@ -402,13 +402,13 @@ on b1.down:
     S16_b2_cut_mod.n2.val=S15_b2_cog_wat.USER_VALUE.val
     S17_b2_cog_mod.n2.val=S15_b2_cog_wat.USER_VALUE.val
     // bipolar2 coag mod
-    if(S17_b2_cog_mod.USER_MODE.val<1)
+    if(S17_b2_cog_mod.USER_MODE.val<6)
     {
-      S17_b2_cog_mod.USER_MODE.val=1
+      S17_b2_cog_mod.USER_MODE.val=6
     }
-    if(S17_b2_cog_mod.USER_MODE.val>3)
+    if(S17_b2_cog_mod.USER_MODE.val>8)
     {
-      S17_b2_cog_mod.USER_MODE.val=3
+      S17_b2_cog_mod.USER_MODE.val=8
     }
     wepo S17_b2_cog_mod.USER_MODE.val,101
     // plate
@@ -454,7 +454,7 @@ on b1.down:
     S5_m1_cog_mod.n2.val=S31_endo_ayar.COAG_KADEME.val
     S31_endo_ayar.coagguc1.val=S31_endo_ayar.COAG_KADEME.val
     // endo cut sure
-    if(S31_endo_ayar.CUT_SURE.val<1)
+    if(S31_endo_ayar.CUT_SURE.val<3)
     {
       S31_endo_ayar.CUT_SURE.val=3
     }

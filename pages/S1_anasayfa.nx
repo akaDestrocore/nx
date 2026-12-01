@@ -336,12 +336,12 @@ on S1_anasayfa.load:
       sys1=gLimit.b_cg_lig_max.val
       p18.pic=@pic(picture-0056)
     }
-    if(S17_b2_cog_mod.USER_MODE.val==7)
+    if(7==S17_b2_cog_mod.USER_MODE.val)
     {
       sys1=gLimit.b_cg_seal_max.val
       p18.pic=@pic(picture-0057)
     }
-    if(S17_b2_cog_mod.USER_MODE.val==8)
+    if(8==S17_b2_cog_mod.USER_MODE.val)
     {
       sys1=gLimit.b_cg_tis_max.val
       p18.pic=@pic(picture-0058)

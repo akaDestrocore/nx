@@ -558,11 +558,11 @@ on S0_acilma.load:
   repo S12_b1_cut_mod.USER_MODE.val,77
   // bi1coag watt
   repo S11_b1_cog_wat.USER_VALUE.val,89
-  S1_anasayfa.n7.val=S10_b1_cut_wat.USER_VALUE.val
-  S11_b1_cog_wat.n1.val=S10_b1_cut_wat.USER_VALUE.val
-  S11_b1_cog_wat.n2.val=S10_b1_cut_wat.USER_VALUE.val
-  S12_b1_cut_mod.n2.val=S10_b1_cut_wat.USER_VALUE.val
-  S13_b1_cog_mod.n2.val=S10_b1_cut_wat.USER_VALUE.val
+  S1_anasayfa.n7.val=S11_b1_cog_wat.USER_VALUE.val
+  S11_b1_cog_wat.n1.val=S11_b1_cog_wat.USER_VALUE.val
+  S11_b1_cog_wat.n2.val=S11_b1_cog_wat.USER_VALUE.val
+  S12_b1_cut_mod.n2.val=S11_b1_cog_wat.USER_VALUE.val
+  S13_b1_cog_mod.n2.val=S11_b1_cog_wat.USER_VALUE.val
   // bi1coag mod
   repo S13_b1_cog_mod.USER_MODE.val,85
   // bi2cut watt
@@ -631,6 +631,7 @@ on b64.down:
     wepo va2.val,sys0
   }
   wepo sys1,450
+  wepo va0.val,41
   wepo va1.val,45
   wepo va0.val,49
   wepo va1.val,53
@@ -651,8 +652,8 @@ on b64.down:
   wepo va0.val,404
   wepo va0.val,408
   wepo va0.val,412
-  wepo va0.val,416
-  wepo va0.val,420
+  wepo 3,416
+  wepo 10,420
   wepo 100,37
   dims=100
   page S32_varsayilan

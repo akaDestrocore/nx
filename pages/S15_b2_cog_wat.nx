@@ -5,21 +5,21 @@ on S15_b2_cog_wat.load:
   // ============================================================
   //                        BIPOLAR2 COAG MOD
   // ============================================================
-  if(1==S17_b2_cog_mod.USER_MODE.val)
+  if(6==S17_b2_cog_mod.USER_MODE.val)
   {
     sys1=gLimit.b_cg_lig_max.val
     covx gLimit.b_cg_lig_max.val,t5.txt,0,0
     p1.pic=@pic(picture-0056)
     p18.pic=@pic(picture-0056)
   }
-  if(2==S17_b2_cog_mod.USER_MODE.val)
+  if(7==S17_b2_cog_mod.USER_MODE.val)
   {
     sys1=gLimit.b_cg_seal_max.val
     covx gLimit.b_cg_seal_max.val,t5.txt,0,0
     p1.pic=@pic(picture-0057)
     p18.pic=@pic(picture-0057)
   }
-  if(3==S17_b2_cog_mod.USER_MODE.val)
+  if(8==S17_b2_cog_mod.USER_MODE.val)
   {
     sys1=gLimit.b_cg_tis_max.val
     covx gLimit.b_cg_tis_max.val,t5.txt,0,0
@@ -82,15 +82,15 @@ on b0.down:
   {
     USER_VALUE.val-=5
     sys1=0
-    if(1==S17_b2_cog_mod.USER_MODE.val)
+    if(6==S17_b2_cog_mod.USER_MODE.val)
     {
       sys1=gLimit.b_cg_lig_max.val
     }
-    if(2==S17_b2_cog_mod.USER_MODE.val)
+    if(7==S17_b2_cog_mod.USER_MODE.val)
     {
       sys1=gLimit.b_cg_seal_max.val
     }
-    if(3==S17_b2_cog_mod.USER_MODE.val)
+    if(8==S17_b2_cog_mod.USER_MODE.val)
     {
       sys1=gLimit.b_cg_tis_max.val
     }
@@ -115,15 +115,15 @@ on b0.up:
 on b1.down:
   play 0,0,0
   sys1=0
-  if(1==S17_b2_cog_mod.USER_MODE.val)
+  if(6==S17_b2_cog_mod.USER_MODE.val)
   {
     sys1=gLimit.b_cg_lig_max.val
   }
-  if(2==S17_b2_cog_mod.USER_MODE.val)
+  if(7==S17_b2_cog_mod.USER_MODE.val)
   {
     sys1=gLimit.b_cg_seal_max.val
   }
-  if(3==S17_b2_cog_mod.USER_MODE.val)
+  if(8==S17_b2_cog_mod.USER_MODE.val)
   {
     sys1=gLimit.b_cg_tis_max.val
   }
@@ -172,15 +172,15 @@ on b4.down:
 
 on j0.down:
   sys1=0
-  if(1==S17_b2_cog_mod.USER_MODE.val)
+  if(6==S17_b2_cog_mod.USER_MODE.val)
   {
     sys1=gLimit.b_cg_lig_max.val
   }
-  if(2==S17_b2_cog_mod.USER_MODE.val)
+  if(7==S17_b2_cog_mod.USER_MODE.val)
   {
     sys1=gLimit.b_cg_seal_max.val
   }
-  if(3==S17_b2_cog_mod.USER_MODE.val)
+  if(8==S17_b2_cog_mod.USER_MODE.val)
   {
     sys1=gLimit.b_cg_tis_max.val
   }
@@ -230,15 +230,15 @@ on j0.down:
 
 on bi2coagarti.timer:
   sys1=0
-  if(1==S17_b2_cog_mod.USER_MODE.val)
+  if(6==S17_b2_cog_mod.USER_MODE.val)
   {
     sys1=gLimit.b_cg_lig_max.val
   }
-  if(2==S17_b2_cog_mod.USER_MODE.val)
+  if(7==S17_b2_cog_mod.USER_MODE.val)
   {
     sys1=gLimit.b_cg_seal_max.val
   }
-  if(3==S17_b2_cog_mod.USER_MODE.val)
+  if(8==S17_b2_cog_mod.USER_MODE.val)
   {
     sys1=gLimit.b_cg_tis_max.val
   }
@@ -267,15 +267,15 @@ on bi2coageksi.timer:
   {
     S15_b2_cog_wat.USER_VALUE.val=S15_b2_cog_wat.USER_VALUE.val-5
     sys1=0
-    if(1==S17_b2_cog_mod.USER_MODE.val)
+    if(6==S17_b2_cog_mod.USER_MODE.val)
     {
       sys1=gLimit.b_cg_lig_max.val
     }
-    if(2==S17_b2_cog_mod.USER_MODE.val)
+    if(7==S17_b2_cog_mod.USER_MODE.val)
     {
       sys1=gLimit.b_cg_seal_max.val
     }
-    if(3==S17_b2_cog_mod.USER_MODE.val)
+    if(8==S17_b2_cog_mod.USER_MODE.val)
     {
       sys1=gLimit.b_cg_tis_max.val
     }

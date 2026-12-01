@@ -4,21 +4,21 @@ on S14_b2_cut_wat.load:
   // ============================================================
   //                        BIPOLAR2 CUT MOD
   // ============================================================
-  if(1==S16_b2_cut_mod.USER_MODE.val)
+  if(6==S16_b2_cut_mod.USER_MODE.val)
   {
     sys1=gLimit.b_cut_cut_max.val
     covx gLimit.b_cut_cut_max.val,t5.txt,0,0
     p1.pic=@pic(picture-0048)
     p17.pic=@pic(picture-0048)
   }
-  if(2==S16_b2_cut_mod.USER_MODE.val)
+  if(7==S16_b2_cut_mod.USER_MODE.val)
   {
     sys1=gLimit.b_cut_sci_max.val
     covx gLimit.b_cut_sci_max.val,t5.txt,0,0
     p1.pic=@pic(picture-0047)
     p17.pic=@pic(picture-0047)
   }
-  if(3==S16_b2_cut_mod.USER_MODE.val)
+  if(8==S16_b2_cut_mod.USER_MODE.val)
   {
     sys1=gLimit.b_cut_biv_max.val
     covx gLimit.b_cut_biv_max.val,t5.txt,0,0

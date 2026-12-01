@@ -116,11 +116,19 @@ on b0.down:
     {
       sys1=gLimit.m_cut_bl2_max.val
     }
-    if(S7_m2_cut_mod.USER_MODE.val==4)
+    if(4==S7_m2_cut_mod.USER_MODE.val)
     {
       sys1=gLimit.m_cut_bl3_max.val
     }
-    if(S7_m2_cut_mod.USER_MODE.val>=5&&S7_m2_cut_mod.USER_MODE.val<=11)
+    if(5==S7_m2_cut_mod.USER_MODE.val)
+    {
+      sys1=gLimit.m_cut_pol_max.val
+    }
+    if(6==S7_m2_cut_mod.USER_MODE.val)
+    {
+      sys1=gLimit.m_cut_pap_max.val
+    }
+    if(11==S7_m2_cut_mod.USER_MODE.val)
     {
       sys1=gLimit.m_cut_res1_max.val
     }

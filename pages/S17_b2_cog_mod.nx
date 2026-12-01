@@ -11,6 +11,8 @@ on S17_b2_cog_mod.load:
   // tissue
   vis p3,gFeatures.b2_coag_tissue.val
   vis t3,gFeatures.b2_coag_tissue.val
+  // -------------------------------------
+  basilan_mod.val=USER_MODE.val
   // ============================================================
   //                        BIPOLAR2 COAG
   // ============================================================

@@ -14,6 +14,8 @@ on S7_m2_cut_mod.load:
   // blend 3
   vis p13,gFeatures.m2_cut_blend3.val
   vis t4,gFeatures.m2_cut_blend3.val
+  // -------------------------------------
+  basilan_mod.val=USER_MODE.val
   // ============================================================
   //                        MONO2 CUT
   // ============================================================
@@ -177,7 +179,7 @@ on b0.down:
 
 on b1.down:
   play 0,0,0
-  delay=250
+  delay=120
   USER_MODE.val=basilan_mod.val
   wepo USER_MODE.val,65
   printh 65 07 11 01 FF FF FF

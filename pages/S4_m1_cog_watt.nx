@@ -271,7 +271,7 @@ on j0.down:
       sys0=sys1
     }
     USER_VALUE.val=sys0
-    n1.val=USER_VALUE.val
+    n2.val=USER_VALUE.val
     // yuvarlanmış watt üzerinden j0.val tekrar hesaplıyoruz
     sys0*=100
     sys2=sys1

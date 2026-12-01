@@ -26,6 +26,8 @@ on S12_b1_cut_mod.load:
   // birezo
   vis p13,gFeatures.b1_cut_birezo.val
   vis t4,gFeatures.b1_cut_birezo.val
+  // -------------------------------------
+  basilan_mod.val=USER_MODE.val
   // ============================================================
   //                        BIPOLAR1 CUT
   // ============================================================
@@ -59,19 +61,15 @@ on S12_b1_cut_mod.load:
   }
   if(2==S13_b1_cog_mod.USER_MODE.val)
   {
-    p18.pic=@pic(picture-0054)
+    p18.pic=@pic(picture-0055)
   }
   if(3==S13_b1_cog_mod.USER_MODE.val)
   {
-    p18.pic=@pic(picture-0055)
+    p18.pic=@pic(picture-0049)
   }
   if(4==S13_b1_cog_mod.USER_MODE.val)
   {
     p18.pic=@pic(picture-0053)
-  }
-  if(5==S13_b1_cog_mod.USER_MODE.val)
-  {
-    p18.pic=@pic(picture-0049)
   }
 
 on S12_b1_cut_mod.loadend:
