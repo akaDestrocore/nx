@@ -1,0 +1,170 @@
+on S28_zaman_ayar.load:
+  dakika_ayar.val=rtc4
+  saat_ayar.val=rtc3
+  gun_ayar.val=rtc2
+  ay_ayar.val=rtc1
+  yil_ayar.val=rtc0
+
+on S28_zaman_ayar.loadend:
+  play 0,0,0
+
+on b0.down:
+  page S20_menu
+
+on b1.down:
+  saattarih.val=0
+  saat_ayar.pco=57083
+  dakika_ayar.pco=57083
+  gun_ayar.pco=57083
+  ay_ayar.pco=57083
+  yil_ayar.pco=57083
+  page S20_menu
+
+on p2.down:
+  tm0.en=1
+
+on p2.up:
+  tm0.en=0
+
+on p3.down:
+  tm0.en=1
+
+on p3.up:
+  tm0.en=0
+
+on saat_ayar.down:
+  saattarih.val=1
+  saat_ayar.pco=27469
+  dakika_ayar.pco=57083
+  gun_ayar.pco=57083
+  ay_ayar.pco=57083
+  yil_ayar.pco=57083
+  play 0,0,0
+  delay=100
+
+on dakika_ayar.down:
+  saattarih.val=2
+  saat_ayar.pco=57083
+  dakika_ayar.pco=27469
+  gun_ayar.pco=57083
+  ay_ayar.pco=57083
+  yil_ayar.pco=57083
+  play 0,0,0
+  delay=100
+
+on gun_ayar.down:
+  saattarih.val=3
+  saat_ayar.pco=57083
+  dakika_ayar.pco=57083
+  gun_ayar.pco=27469
+  ay_ayar.pco=57083
+  yil_ayar.pco=57083
+  play 0,0,0
+  delay=100
+
+on ay_ayar.down:
+  saattarih.val=4
+  saat_ayar.pco=57083
+  dakika_ayar.pco=57083
+  gun_ayar.pco=57083
+  ay_ayar.pco=27469
+  yil_ayar.pco=57083
+  play 0,0,0
+  delay=100
+
+on yil_ayar.down:
+  saattarih.val=5
+  saat_ayar.pco=57083
+  dakika_ayar.pco=57083
+  gun_ayar.pco=57083
+  ay_ayar.pco=57083
+  yil_ayar.pco=27469
+  play 0,0,0
+  delay=100
+
+on b2.down:
+  play 0,0,0
+  delay=100
+  if(saattarih.val==1)
+  {
+    rtc3=rtc3-1
+    saat_ayar.val=rtc3
+  }
+  if(saattarih.val==2)
+  {
+    rtc4=rtc4-1
+    dakika_ayar.val=rtc4
+  }
+
+on b3.down:
+  play 0,0,0
+  delay=100
+  if(saattarih.val==1)
+  {
+    rtc3=rtc3+1
+    saat_ayar.val=rtc3
+  }
+  if(saattarih.val==2)
+  {
+    rtc4=rtc4+1
+    dakika_ayar.val=rtc4
+  }
+
+on b4.down:
+  play 0,0,0
+  delay=100
+  if(saattarih.val==3)
+  {
+    rtc2=rtc2-1
+    gun_ayar.val=rtc2
+  }
+  if(saattarih.val==4)
+  {
+    rtc1=rtc1-1
+    ay_ayar.val=rtc1
+  }
+  if(saattarih.val==5)
+  {
+    rtc0=rtc0-1
+    yil_ayar.val=rtc0
+  }
+
+on b5.down:
+  play 0,0,0
+  delay=100
+  if(saattarih.val==3)
+  {
+    rtc2=rtc2+1
+    gun_ayar.val=rtc2
+  }
+  if(saattarih.val==4)
+  {
+    rtc1=rtc1+1
+    ay_ayar.val=rtc1
+  }
+  if(saattarih.val==5)
+  {
+    rtc0=rtc0+1
+    yil_ayar.val=rtc0
+  }
+
+on tm0.timer:
+  rtc0=2025
+  rtc1=01
+  rtc2=01
+  rtc3=00
+  rtc4=00
+  gun_ayar.val=rtc2
+  ay_ayar.val=rtc1
+  yil_ayar.val=rtc0
+  saat_ayar.val=rtc3
+  dakika_ayar.val=rtc4
+
+on b6.down:
+  page S26_parlaklik
+
+on b7.down:
+  page S27_dil_ayar
+
+on b8.down:
+  play 0,0,0

@@ -1,0 +1,41 @@
+on S26_parlaklik.load:
+  repo parlaklik1.val,37
+
+on S26_parlaklik.loadend:
+  play 0,0,0
+
+on b0.down:
+  repo parlaklik1.val,37
+  dims=parlaklik1.val
+  page S20_menu
+
+on b1.down:
+  wepo parlaklik1.val,37
+  page S20_menu
+
+on b2.down:
+  play 0,0,0
+  delay=100
+  if(parlaklik1.val>10)
+  {
+    parlaklik1.val=parlaklik1.val-10
+    dims=parlaklik1.val
+  }
+
+on b3.down:
+  play 0,0,0
+  delay=100
+  if(parlaklik1.val<100)
+  {
+    parlaklik1.val=parlaklik1.val+10
+    dims=parlaklik1.val
+  }
+
+on b4.down:
+  play 0,0,0
+
+on b5.down:
+  page S27_dil_ayar
+
+on b6.down:
+  page S28_zaman_ayar
