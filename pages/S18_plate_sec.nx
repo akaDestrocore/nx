@@ -4,6 +4,14 @@ on S18_plate_sec.loadend:
 on b0.down:
   //page S1_anasayfa
   play 0,0,0
+  repo USER_PLATE.val,400
+  if(1==USER_PLATE.val)
+  {
+    printh 65 12 0D 01 FF FF FF
+  }else
+  {
+    printh 65 12 0B 01 FF FF FF
+  }
   delay=120
   printh 65 12 04 01 FF FF FF
 

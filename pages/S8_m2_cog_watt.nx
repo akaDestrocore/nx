@@ -91,33 +91,48 @@ on S8_m2_cog_watt.loadend:
   play 0,0,0
 
 on b0.down:
+  play 0,0,0
   if(USER_VALUE.val>10)
   {
-    USER_VALUE.val=USER_VALUE.val-5
-    if(S9_m2_cog_mod.USER_MODE.val==1)
+    USER_VALUE.val-=5
+    sys1=0
+    if(1==S9_m2_cog_mod.USER_MODE.val)
     {
-      j0.val=USER_VALUE.val*10/12
+      sys1=gLimit.m_cg_cont_max.val
     }
-    if(S9_m2_cog_mod.USER_MODE.val==2)
+    if(2==S9_m2_cog_mod.USER_MODE.val)
     {
-      j0.val=USER_VALUE.val
+      sys1=gLimit.m_cg_spray_max.val
     }
-    if(S9_m2_cog_mod.USER_MODE.val==3)
+    if(3==S9_m2_cog_mod.USER_MODE.val)
     {
-      j0.val=USER_VALUE.val
+      sys1=gLimit.m_cg_spray_max.val
     }
-    if(S9_m2_cog_mod.USER_MODE.val==4)
+    if(4==S9_m2_cog_mod.USER_MODE.val)
     {
-      j0.val=USER_VALUE.val
+      sys1=gLimit.m_cg_spray_max.val
     }
-    if(S9_m2_cog_mod.USER_MODE.val==5)
+    if(5==S9_m2_cog_mod.USER_MODE.val)
     {
-      j0.val=USER_VALUE.val
+      sys1=gLimit.m_cg_fulg_max.val
+    }
+    if(sys1>0)
+    {
+      sys0=USER_VALUE.val
+      sys0*=100
+      sys2=sys1
+      sys2/=2
+      sys0+=sys2
+      sys0/=sys1
+      if(sys0>100)
+      {
+        sys0=100
+      }
+      j0.val=sys0
     }
     delay=100
     coag2eksi.en=1
   }
-  play 0,0,0
 
 on b0.up:
   coag2eksi.en=0

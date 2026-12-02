@@ -223,6 +223,9 @@ on S0_acilma.load:
     gFeatures.m2_coag_spray3.val=1
     gFeatures.m2_coag_fulgur.val=1
     gFeatures.b1_cut_cutting.val=1
+    gFeatures.b1_cut_scissor.val=1
+    gFeatures.b1_cut_birezo.val=1
+    gFeatures.b1_cut_bivapo.val=1
     gFeatures.b1_coag_std.val=1
     gFeatures.b1_coag_forced.val=1
     gFeatures.b1_coag_stop.val=1
@@ -503,7 +506,7 @@ on S0_acilma.load:
     wepo va1.val,97
     wepo va0.val,93
     wepo va1.val,105
-    wepo va0.val,101
+    wepo 6,101
     wepo va0.val,400
     wepo va0.val,404
     wepo va0.val,408
@@ -622,6 +625,7 @@ on S0_acilma.load:
   {
     volume=0
   }
+  // repo S21_prog_sec.program.val,454 // 1 sayfada program ismi
   //
   delay=100
   //page S1_anasayfa
@@ -652,7 +656,7 @@ on b64.down:
   wepo va1.val,97
   wepo va0.val,93
   wepo va1.val,105
-  wepo va0.val,101
+  wepo 6,101
   wepo va0.val,400
   wepo va0.val,404
   wepo va0.val,408

@@ -115,6 +115,7 @@ on b1.down:
     filePath.txt+=pathNum.txt
     filePath.txt+=".txt"
     sys1=0
+    sys0=0
     sys2=fs0.open(filePath.txt)
     if(sys2>0)
     {
@@ -400,9 +401,9 @@ on b1.down:
     {
       S13_b1_cog_mod.USER_MODE.val=1
     }
-    if(S13_b1_cog_mod.USER_MODE.val>5)
+    if(S13_b1_cog_mod.USER_MODE.val>4)
     {
-      S13_b1_cog_mod.USER_MODE.val=5
+      S13_b1_cog_mod.USER_MODE.val=4
     }
     wepo S13_b1_cog_mod.USER_MODE.val,85
     // bipolar2 cut watt
@@ -543,7 +544,7 @@ on b1.down:
     wepo S31_endo_ayar.COAG_SURE.val,420
     S31_endo_ayar.cutsure1.val=S31_endo_ayar.CUT_SURE.val
     S31_endo_ayar.coagsure1.val=S31_endo_ayar.COAG_SURE.val
-    wepo program.val,428
+    wepo program.val,454
   }
   printh 65 15 05 01 FF FF FF
 
