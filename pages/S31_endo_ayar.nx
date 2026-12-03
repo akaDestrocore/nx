@@ -2,6 +2,8 @@ on S31_endo_ayar.load:
   // Kalmış olan değerleri at
   cut1arti.en=0
   cut1eksi.en=0
+  sys0=0
+  sys1=0
   CUT_KADEME.val=cutguc1.val
   COAG_KADEME.val=coagguc1.val
   CUT_SURE.val=cutsure1.val
@@ -23,31 +25,34 @@ on S31_endo_ayar.load:
   {
     t1.txt="PAPILLOTOMES"
   }
-  //-----------------------------------------
-  // CUT_KADEME
-  j2.val=S31_endo_ayar.CUT_KADEME.val*14
-  if(S31_endo_ayar.CUT_KADEME.val==7)
+  // --- CUT_KADEME -------------------------
+  j2.val=S31_endo_ayar.CUT_KADEME.val*100/gLimit.endo_cut_k_max.val
+  if(S31_endo_ayar.CUT_KADEME.val==gLimit.endo_cut_k_max.val)
   {
     j2.val=100
   }
-  //-----------------------------------------
-  // COAG_KADEME
-  j3.val=S31_endo_ayar.COAG_KADEME.val*20
-  //-----------------------------------------
-  // CUT_SURE
+  // --- COAG_KADEME ------------------------
+  j3.val=S31_endo_ayar.COAG_KADEME.val*100/gLimit.endo_cg_k_max.val
+  if(S31_endo_ayar.COAG_KADEME.val==gLimit.endo_cg_k_max.val)
+  {
+    j3.val=100
+  }
+  // --- CUT_SURE ---------------------------
   sys0=S31_endo_ayar.CUT_SURE.val
   sys0-=3
   sys0*=50
-  if(S31_endo_ayar.CUT_SURE.val==3)
+  if(S31_endo_ayar.CUT_SURE.val==gLimit.endo_cut_t_min.val)
   {
     sys0=1
   }
   j0.val=sys0
-  //-----------------------------------------
-  // COAG_SURE
+  // --- COAG_SURE --------------------------
   sys0=S31_endo_ayar.COAG_SURE.val
-  sys0=sys0*67
-  sys0=sys0/100
+  // COAG_SURE.val*100 + gLimit/2)/gLimit
+  sys0*=100
+  sys1=gLimit.endo_cg_t_max.val/2
+  sys0+=sys1
+  sys0/=gLimit.endo_cg_t_max.val
   j1.val=sys0
   //-----------------------------------------
   if(S0_acilma.dil.val==1)

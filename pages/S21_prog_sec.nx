@@ -1,4 +1,15 @@
 on S21_prog_sec.load:
+  basilan_prog.val=0
+  b2.bco=415
+  b3.bco=415
+  b4.bco=415
+  b5.bco=415
+  b6.bco=415
+  b7.bco=415
+  b8.bco=415
+  b9.bco=415
+  b10.bco=415
+  b11.bco=415
   if(programsayfa.val<1)
   {
     programsayfa.val=1
@@ -473,11 +484,11 @@ on b1.down:
     }
     if(7==S17_b2_cog_mod.USER_MODE.val&&0==gFeatures.b2_coag_seal.val)
     {
-      S17_b2_cog_mod.USER_MODE.val=6
+      S17_b2_cog_mod.USER_MODE.val=0
     }
     if(8==S17_b2_cog_mod.USER_MODE.val&&0==gFeatures.b2_coag_tissue.val)
     {
-      S17_b2_cog_mod.USER_MODE.val=6
+      S17_b2_cog_mod.USER_MODE.val=0
     }
     wepo S17_b2_cog_mod.USER_MODE.val,101
     // plate
@@ -1110,6 +1121,17 @@ on b11.up:
 
 on b12.down:
   play 0,0,0
+  basilan_prog.val=0
+  b2.bco=415
+  b3.bco=415
+  b4.bco=415
+  b5.bco=415
+  b6.bco=415
+  b7.bco=415
+  b8.bco=415
+  b9.bco=415
+  b10.bco=415
+  b11.bco=415
   if(1<programsayfa.val)
   {
     programsayfa.val-=1
@@ -1192,6 +1214,17 @@ on b12.down:
 
 on b13.down:
   play 0,0,0
+  basilan_prog.val=0
+  b2.bco=415
+  b3.bco=415
+  b4.bco=415
+  b5.bco=415
+  b6.bco=415
+  b7.bco=415
+  b8.bco=415
+  b9.bco=415
+  b10.bco=415
+  b11.bco=415
   if(10>programsayfa.val)
   {
     programsayfa.val+=1
