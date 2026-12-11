@@ -40,319 +40,290 @@ on S1_anasayfa.load:
     p20.y=495
     p6.y=392
   }
+  // ============================================================
+  //                        DİL SEÇİMİ
+  // ============================================================
+  if(S0_acilma.dil.val==1)//Türkçe
+  {
+    t3.txt="Maks.Watt"
+    t6.txt="Maks.Watt"
+    t11.txt="Maks.Watt"
+    t12.txt="Maks.Watt"
+    t2.txt="Mod"
+    t5.txt="Mod"
+    t9.txt="Mod"
+    t10.txt="Mod"
+    t1.txt="Pedal"
+    t4.txt="Pedal"
+    t7.txt="Pedal"
+    t8.txt="Pedal"
+  }
+  if(S0_acilma.dil.val==2)//ingilizce
+  {
+    t3.txt="Max.Watt"
+    t6.txt="Max.Watt"
+    t11.txt="Max.Watt"
+    t12.txt="Max.Watt"
+    t2.txt="Mode"
+    t5.txt="Mode"
+    t9.txt="Mode"
+    t10.txt="Mode"
+    t1.txt="Pedal"
+    t4.txt="Pedal"
+    t7.txt="Pedal"
+    t8.txt="Pedal"
+  }
   // --- güncel değer okuma --------------------
   // --- MONO1 CUT -----------------------------
-  sys1=0
+  maxW.val=0
   if(1==S3_m1_cut_mod.USER_MODE.val)
   {
-    if(S0_acilma.dil.val==1)//Türkçe
-    {
-      t3.txt="Maks.Watt"
-    }
-    if(S0_acilma.dil.val==2)//ingilizce
-    {
-      t3.txt="Max.Watt"
-    }
     p13.pic=@pic(picture-0023)
-    sys1=gLimit.m_cut_cut_max.val
+    maxW.val=gLimit.m_cut_cut_max.val
   }
   if(2==S3_m1_cut_mod.USER_MODE.val)
   {
-    if(S0_acilma.dil.val==1)//Türkçe
-    {
-      t3.txt="Maks.Watt"
-    }
-    if(S0_acilma.dil.val==2)//ingilizce
-    {
-      t3.txt="Max.Watt"
-    }
     p13.pic=@pic(picture-0024)
-    sys1=gLimit.m_cut_bl1_max.val
+    maxW.val=gLimit.m_cut_bl1_max.val
   }
   if(3==S3_m1_cut_mod.USER_MODE.val)
   {
-    if(S0_acilma.dil.val==1)//Türkçe
-    {
-      t3.txt="Maks.Watt"
-    }
-    if(S0_acilma.dil.val==2)//ingilizce
-    {
-      t3.txt="Max.Watt"
-    }
     p13.pic=@pic(picture-0026)
-    sys1=gLimit.m_cut_bl2_max.val
+    maxW.val=gLimit.m_cut_bl2_max.val
   }
   if(4==S3_m1_cut_mod.USER_MODE.val)
   {
-    if(S0_acilma.dil.val==1)//Türkçe
-    {
-      t3.txt="Maks.Watt"
-    }
-    if(S0_acilma.dil.val==2)//ingilizce
-    {
-      t3.txt="Max.Watt"
-    }
     p13.pic=@pic(picture-0025)
-    sys1=gLimit.m_cut_bl3_max.val
+    maxW.val=gLimit.m_cut_bl3_max.val
   }
   if(5==S3_m1_cut_mod.USER_MODE.val)
   {
-    if(S0_acilma.dil.val==1)//Türkçe
-    {
-      // t3.txt="Seviye"
-      t3.txt="Maks.Watt"
-    }
-    if(S0_acilma.dil.val==2)//ingilizce
-    {
-      // t3.txt="Level"
-      t3.txt="Max.Watt"
-    }
     p13.pic=@pic(picture-0028)
-    sys1=gLimit.m_cut_pol_max.val
+    maxW.val=gLimit.m_cut_pol_max.val
   }
   if(6==S3_m1_cut_mod.USER_MODE.val)
   {
-    if(S0_acilma.dil.val==1)//Türkçe
-    {
-      // t3.txt="Seviye"
-      t3.txt="Maks.Watt"
-    }
-    if(S0_acilma.dil.val==2)//ingilizce
-    {
-      // t3.txt="Level"
-      t3.txt="Max.Watt"
-    }
     p13.pic=@pic(picture-0033)
-    sys1=gLimit.m_cut_pap_max.val
+    maxW.val=gLimit.m_cut_pap_max.val
   }
   if(11==S3_m1_cut_mod.USER_MODE.val)
   {
-    if(S0_acilma.dil.val==1)//Türkçe
-    {
-      t3.txt="Maks.Watt"
-    }
-    if(S0_acilma.dil.val==2)//ingilizce
-    {
-      t3.txt="Max.Watt"
-    }
     p13.pic=@pic(picture-0031)
-    sys1=gLimit.m_cut_res1_max.val
+    maxW.val=gLimit.m_cut_res1_max.val
   }
   if(12==S3_m1_cut_mod.USER_MODE.val)
   {
-    if(S0_acilma.dil.val==1)//Türkçe
-    {
-      t3.txt="Maks.Watt"
-    }
-    if(S0_acilma.dil.val==2)//ingilizce
-    {
-      t3.txt="Max.Watt"
-    }
     p13.pic=@pic(picture-0027)
-    sys1=gLimit.m_cut_res2_max.val
+    maxW.val=gLimit.m_cut_res2_max.val
   }
-  if(sys1>0&&S2_m1_cut_watt.USER_VALUE.val>sys1)
+  if(maxW.val>0&&S2_m1_cut_watt.USER_VALUE.val>maxW.val)
   {
-    S2_m1_cut_watt.USER_VALUE.val=sys1
+    S2_m1_cut_watt.USER_VALUE.val=maxW.val
     wepo S2_m1_cut_watt.USER_VALUE.val,45
   }
   // --- MONO1 COAG ----------------------------
-  sys1=0
+  maxW.val=0
   if(1==S5_m1_cog_mod.USER_MODE.val)
   {
-    sys1=gLimit.m_cg_cont_max.val
+    maxW.val=gLimit.m_cg_cont_max.val
     p14.pic=@pic(picture-0036)
   }
   if(2==S5_m1_cog_mod.USER_MODE.val)
   {
-    sys1=gLimit.m_cg_spray_max.val
+    maxW.val=gLimit.m_cg_spray_max.val
     p14.pic=@pic(picture-0040)
   }
   if(3==S5_m1_cog_mod.USER_MODE.val)
   {
-    sys1=gLimit.m_cg_spray_max.val
+    maxW.val=gLimit.m_cg_spray_max.val
     p14.pic=@pic(picture-0039)
   }
   if(4==S5_m1_cog_mod.USER_MODE.val)
   {
-    sys1=gLimit.m_cg_spray_max.val
+    maxW.val=gLimit.m_cg_spray_max.val
     p14.pic=@pic(picture-0038)
   }
   if(5==S5_m1_cog_mod.USER_MODE.val)
   {
-    sys1=gLimit.m_cg_fulg_max.val
+    maxW.val=gLimit.m_cg_fulg_max.val
     p14.pic=@pic(picture-0035)
   }
-  if(sys1>0&&S4_m1_cog_watt.USER_VALUE.val>sys1)
+  if(maxW.val>0&&S4_m1_cog_watt.USER_VALUE.val>maxW.val)
   {
-    S4_m1_cog_watt.USER_VALUE.val=sys1
+    S4_m1_cog_watt.USER_VALUE.val=maxW.val
     wepo S4_m1_cog_watt.USER_VALUE.val,53
   }
   // --- MONO2 CUT -----------------------------
-  sys1=0
+  maxW.val=0
   if(S7_m2_cut_mod.USER_MODE.val==1)
   {
-    sys1=gLimit.m_cut_cut_max.val
+    maxW.val=gLimit.m_cut_cut_max.val
     p15.pic=@pic(picture-0023)
   }
   if(S7_m2_cut_mod.USER_MODE.val==2)
   {
-    sys1=gLimit.m_cut_bl1_max.val
+    maxW.val=gLimit.m_cut_bl1_max.val
     p15.pic=@pic(picture-0024)
   }
   if(S7_m2_cut_mod.USER_MODE.val==3)
   {
-    sys1=gLimit.m_cut_bl2_max.val
+    maxW.val=gLimit.m_cut_bl2_max.val
     p15.pic=@pic(picture-0026)
   }
   if(S7_m2_cut_mod.USER_MODE.val==4)
   {
-    sys1=gLimit.m_cut_bl3_max.val
+    maxW.val=gLimit.m_cut_bl3_max.val
     p15.pic=@pic(picture-0025)
   }
-  if(sys1>0&&S6_m2_cut_watt.USER_VALUE.val>sys1)
+  if(maxW.val>0&&S6_m2_cut_watt.USER_VALUE.val>maxW.val)
   {
-    S6_m2_cut_watt.USER_VALUE.val=sys1
+    S6_m2_cut_watt.USER_VALUE.val=maxW.val
     wepo S6_m2_cut_watt.USER_VALUE.val,61
   }
   // --- MONO2 COAG ----------------------------
-  sys1=0
+  maxW.val=0
   if(1==S9_m2_cog_mod.USER_MODE.val)
   {
-    sys1=gLimit.m_cg_cont_max.val
+    maxW.val=gLimit.m_cg_cont_max.val
     p16.pic=@pic(picture-0036)
   }
   if(2==S9_m2_cog_mod.USER_MODE.val)
   {
-    sys1=gLimit.m_cg_spray_max.val
+    maxW.val=gLimit.m_cg_spray_max.val
     p16.pic=@pic(picture-0040)
   }
   if(3==S9_m2_cog_mod.USER_MODE.val)
   {
-    sys1=gLimit.m_cg_spray_max.val
+    maxW.val=gLimit.m_cg_spray_max.val
     p16.pic=@pic(picture-0039)
   }
   if(4==S9_m2_cog_mod.USER_MODE.val)
   {
-    sys1=gLimit.m_cg_spray_max.val
+    maxW.val=gLimit.m_cg_spray_max.val
     p16.pic=@pic(picture-0038)
   }
   if(5==S9_m2_cog_mod.USER_MODE.val)
   {
-    sys1=gLimit.m_cg_fulg_max.val
+    maxW.val=gLimit.m_cg_fulg_max.val
     p16.pic=@pic(picture-0035)
   }
-  if(sys1>0&&S8_m2_cog_watt.USER_VALUE.val>sys1)
+  if(maxW.val>0&&S8_m2_cog_watt.USER_VALUE.val>maxW.val)
   {
-    S8_m2_cog_watt.USER_VALUE.val=sys1
+    S8_m2_cog_watt.USER_VALUE.val=maxW.val
     wepo S8_m2_cog_watt.USER_VALUE.val,69
   }
   // --- BIPOLAR1 CUT --------------------------
-  sys1=0
+  maxW.val=0
   if(1==S12_b1_cut_mod.USER_MODE.val)
   {
-    sys1=gLimit.b_cut_cut_max.val
+    maxW.val=gLimit.b_cut_cut_max.val
     p19.pic=@pic(picture-0048)
   }
   if(2==S12_b1_cut_mod.USER_MODE.val)
   {
-    sys1=gLimit.b_cut_sci_max.val
+    maxW.val=gLimit.b_cut_sci_max.val
     p19.pic=@pic(picture-0047)
   }
   if(3==S12_b1_cut_mod.USER_MODE.val)
   {
-    sys1=gLimit.b_cut_biv_max.val
+    maxW.val=gLimit.b_cut_biv_max.val
     p19.pic=@pic(picture-0051)
   }
   if(4==S12_b1_cut_mod.USER_MODE.val)
   {
-    sys1=gLimit.b_cut_bir_max.val
+    maxW.val=gLimit.b_cut_bir_max.val
     p19.pic=@pic(picture-0046)
   }
-  if(sys1>0&&S10_b1_cut_wat.USER_VALUE.val>sys1)
+  if(maxW.val>0&&S10_b1_cut_wat.USER_VALUE.val>maxW.val)
   {
-    S10_b1_cut_wat.USER_VALUE.val=sys1
+    S10_b1_cut_wat.USER_VALUE.val=maxW.val
     wepo S10_b1_cut_wat.USER_VALUE.val,81
   }
   // --- BIPOLAR1 COAG -------------------------
-  sys1=0
+  maxW.val=0
   if(1==S13_b1_cog_mod.USER_MODE.val)
   {
-    sys1=gLimit.b_cg_std_max.val
+    maxW.val=gLimit.b_cg_std_max.val
     p20.pic=@pic(picture-0052)
   }
   if(2==S13_b1_cog_mod.USER_MODE.val)
   {
-    sys1=gLimit.b_cg_frc_max.val
+    maxW.val=gLimit.b_cg_frc_max.val
     p20.pic=@pic(picture-0055)
   }
   if(3==S13_b1_cog_mod.USER_MODE.val)
   {
-    sys1=gLimit.b_cg_stop_max.val
+    maxW.val=gLimit.b_cg_stop_max.val
     p20.pic=@pic(picture-0049)
   }
   if(4==S13_b1_cog_mod.USER_MODE.val)
   {
-    sys1=gLimit.b_cg_strt_max.val
+    maxW.val=gLimit.b_cg_strt_max.val
     p20.pic=@pic(picture-0053)
   }
-  if(sys1>0&&S11_b1_cog_wat.USER_VALUE.val>sys1)
+  if(maxW.val>0&&S11_b1_cog_wat.USER_VALUE.val>maxW.val)
   {
-    S11_b1_cog_wat.USER_VALUE.val=sys1
+    S11_b1_cog_wat.USER_VALUE.val=maxW.val
     wepo S11_b1_cog_wat.USER_VALUE.val,89
   }
   // --- BIPOLAR2 CUT/COAG ---------------------
   if(S0_acilma.sealOn.val==1)
   {
-    sys1=0
+    maxW.val=0
     if(1==S16_b2_cut_mod.USER_MODE.val)
     {
-      sys1=gLimit.b_cut_cut_max.val
+      maxW.val=gLimit.b_cut_cut_max.val
       p17.pic=@pic(picture-0048)
     }
     if(2==S16_b2_cut_mod.USER_MODE.val)
     {
-      sys1=gLimit.b_cut_sci_max.val
+      maxW.val=gLimit.b_cut_sci_max.val
       p17.pic=@pic(picture-0047)
     }
     if(3==S16_b2_cut_mod.USER_MODE.val)
     {
-      sys1=gLimit.b_cut_biv_max.val
+      maxW.val=gLimit.b_cut_biv_max.val
       p17.pic=@pic(picture-0051)
     }
     if(4==S16_b2_cut_mod.USER_MODE.val)
     {
-      sys1=gLimit.b_cut_bir_max.val
+      maxW.val=gLimit.b_cut_bir_max.val
       p17.pic=@pic(picture-0046)
     }
-    if(sys1>0&&S14_b2_cut_wat.USER_VALUE.val>sys1)
+    if(maxW.val>0&&S14_b2_cut_wat.USER_VALUE.val>maxW.val)
     {
-      S14_b2_cut_wat.USER_VALUE.val=sys1
+      S14_b2_cut_wat.USER_VALUE.val=maxW.val
       wepo S14_b2_cut_wat.USER_VALUE.val,97
     }
-    sys1=0
+    maxW.val=0
     if(6==S17_b2_cog_mod.USER_MODE.val)
     {
-      sys1=gLimit.b_cg_lig_max.val
+      maxW.val=gLimit.b_cg_lig_max.val
       p18.pic=@pic(picture-0056)
     }
     if(7==S17_b2_cog_mod.USER_MODE.val)
     {
-      sys1=gLimit.b_cg_seal_max.val
+      maxW.val=gLimit.b_cg_seal_max.val
       p18.pic=@pic(picture-0057)
     }
     if(8==S17_b2_cog_mod.USER_MODE.val)
     {
-      sys1=gLimit.b_cg_tis_max.val
+      maxW.val=gLimit.b_cg_tis_max.val
       p18.pic=@pic(picture-0058)
     }
-    if(sys1>0&&S15_b2_cog_wat.USER_VALUE.val>sys1)
+    if(maxW.val>0&&S15_b2_cog_wat.USER_VALUE.val>maxW.val)
     {
-      S15_b2_cog_wat.USER_VALUE.val=sys1
+      S15_b2_cog_wat.USER_VALUE.val=maxW.val
       wepo S15_b2_cog_wat.USER_VALUE.val,105
     }
   }
-  n0.val=S2_m1_cut_watt.USER_VALUE.val
+  if(5!=S3_m1_cut_mod.USER_MODE.val&&6!=S3_m1_cut_mod.USER_MODE.val)
+  {
+    n0.val=S2_m1_cut_watt.USER_VALUE.val
+  }else
+  {
+    n0.val=S31_endo_ayar.CUT_KADEME.val
+  }
   n1.val=S4_m1_cog_watt.USER_VALUE.val
   n2.val=S6_m2_cut_watt.USER_VALUE.val
   n3.val=S8_m2_cog_watt.USER_VALUE.val
@@ -360,7 +331,6 @@ on S1_anasayfa.load:
   n5.val=S15_b2_cog_wat.USER_VALUE.val
   n6.val=S10_b1_cut_wat.USER_VALUE.val
   n7.val=S11_b1_cog_wat.USER_VALUE.val
-  //--------------------------------------------
   // ============================================================
   //                        PROFİL İSMİ
   // ============================================================
@@ -494,21 +464,3 @@ on p19.down:
 on p20.down:
   //page S13_b1_cog_mod
   printh 65 01 1E 01 FF FF FF
-
-on n8.down:
-  n8.aph=127
-
-on n8.up:
-  //n8.aph=0
-
-on n9.down:
-  n9.aph=127
-
-on n9.up:
-  //n9.aph=0
-
-on n10.down:
-  n10.aph=127
-
-on n10.up:
-  //n10.aph=0

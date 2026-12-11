@@ -1,33 +1,34 @@
 on S14_b2_cut_wat.load:
   repo USER_VALUE.val,97
-  sys1=0
+  maxW.val=0
+  halfW.val=0
   // ============================================================
   //                        BIPOLAR2 CUT MOD
   // ============================================================
   if(1==S16_b2_cut_mod.USER_MODE.val)
   {
-    sys1=gLimit.b_cut_cut_max.val
+    maxW.val=gLimit.b_cut_cut_max.val
     covx gLimit.b_cut_cut_max.val,t5.txt,0,0
     p1.pic=@pic(picture-0048)
     p17.pic=@pic(picture-0048)
   }
   if(2==S16_b2_cut_mod.USER_MODE.val)
   {
-    sys1=gLimit.b_cut_sci_max.val
+    maxW.val=gLimit.b_cut_sci_max.val
     covx gLimit.b_cut_sci_max.val,t5.txt,0,0
     p1.pic=@pic(picture-0047)
     p17.pic=@pic(picture-0047)
   }
   if(3==S16_b2_cut_mod.USER_MODE.val)
   {
-    sys1=gLimit.b_cut_biv_max.val
+    maxW.val=gLimit.b_cut_biv_max.val
     covx gLimit.b_cut_biv_max.val,t5.txt,0,0
     p1.pic=@pic(picture-0051)
     p17.pic=@pic(picture-0051)
   }
   if(4==S16_b2_cut_mod.USER_MODE.val)
   {
-    sys1=gLimit.b_cut_bir_max.val
+    maxW.val=gLimit.b_cut_bir_max.val
     covx gLimit.b_cut_bir_max.val,t5.txt,0,0
     p1.pic=@pic(picture-0046)
     p17.pic=@pic(picture-0046)
@@ -36,31 +37,31 @@ on S14_b2_cut_wat.load:
   {
     USER_VALUE.val=0
   }
-  if(sys1>0)
+  if(maxW.val>0)
   {
-    if(USER_VALUE.val>sys1)
+    halfW.val=maxW.val
+    halfW.val/=2
+    if(USER_VALUE.val>maxW.val)
     {
-      USER_VALUE.val=sys1
+      USER_VALUE.val=maxW.val
     }
     n1.val=USER_VALUE.val
-    sys0=USER_VALUE.val
-    sys0*=100
-    sys2=sys1
-    sys2/=2
-    sys0+=sys2
-    sys0/=sys1
-    if(sys0>100)
+    sonuc.val=USER_VALUE.val
+    sonuc.val*=100
+    sonuc.val+=halfW.val
+    sonuc.val/=maxW.val
+    if(sonuc.val>100)
     {
-      sys0=100
+      sonuc.val=100
     }
-    j0.val=sys0
+    j0.val=sonuc.val
   }else
   {
     n1.val=0
     j0.val=0
   }
   // ============================================================
-  //                        BIPOLAR2 COAG MOD
+  //                        BIPOLAR1 COAG MOD
   // ============================================================
   n2.val=S15_b2_cog_wat.USER_VALUE.val
   if(6==S17_b2_cog_mod.USER_MODE.val)
@@ -84,33 +85,17 @@ on b0.down:
   if(USER_VALUE.val>10)
   {
     USER_VALUE.val-=5
-    sys1=0
-    if(1==S16_b2_cut_mod.USER_MODE.val)
+    if(maxW.val>0)
     {
-      sys1=gLimit.b_cut_cut_max.val
-    }
-    if(2==S16_b2_cut_mod.USER_MODE.val)
-    {
-      sys1=gLimit.b_cut_sci_max.val
-    }
-    if(3==S16_b2_cut_mod.USER_MODE.val)
-    {
-      sys1=gLimit.b_cut_biv_max.val
-    }
-    if(4==S16_b2_cut_mod.USER_MODE.val)
-    {
-      sys1=gLimit.b_cut_bir_max.val
-    }
-    if(sys1>0)
-    {
-      sys0=USER_VALUE.val
-      sys0*=100
-      sys0/=sys1
-      if(sys0>100)
+      sonuc.val=USER_VALUE.val
+      sonuc.val*=100
+      sonuc.val+=halfW.val
+      sonuc.val/=maxW.val
+      if(sonuc.val>100)
       {
-        sys0=100
+        sonuc.val=100
       }
-      j0.val=sys0
+      j0.val=sonuc.val
     }
     delay=100
     bi2cuteksi.en=1
@@ -121,40 +106,24 @@ on b0.up:
 
 on b1.down:
   play 0,0,0
-  sys1=0
-  if(1==S16_b2_cut_mod.USER_MODE.val)
+  if(USER_VALUE.val<maxW.val)
   {
-    sys1=gLimit.b_cut_cut_max.val
-  }
-  if(2==S16_b2_cut_mod.USER_MODE.val)
-  {
-    sys1=gLimit.b_cut_sci_max.val
-  }
-  if(3==S16_b2_cut_mod.USER_MODE.val)
-  {
-    sys1=gLimit.b_cut_biv_max.val
-  }
-  if(4==S16_b2_cut_mod.USER_MODE.val)
-  {
-    sys1=gLimit.b_cut_bir_max.val
-  }
-  if(USER_VALUE.val<sys1)
-  {
-    USER_VALUE.val=USER_VALUE.val+5
-    if(USER_VALUE.val>sys1)
+    USER_VALUE.val+=5
+    if(USER_VALUE.val>maxW.val)
     {
-      USER_VALUE.val=sys1
+      USER_VALUE.val=maxW.val
     }
-    if(sys1>0)
+    if(maxW.val>0)
     {
-      sys0=USER_VALUE.val
-      sys0*=100
-      sys0/=sys1
-      if(sys0>100)
+      sonuc.val=USER_VALUE.val
+      sonuc.val*=100
+      sonuc.val+=halfW.val
+      sonuc.val/=maxW.val
+      if(sonuc.val>100)
       {
-        sys0=100
+        sonuc.val=100
       }
-      j0.val=sys0
+      j0.val=sonuc.val
     }
     delay=100
     bi2cutarti.en=1
@@ -183,135 +152,80 @@ on b4.down:
   page S33_yardim
 
 on j0.down:
-  sys1=0
-  if(1==S16_b2_cut_mod.USER_MODE.val)
+  if(maxW.val>0&&j0.w>0)
   {
-    sys1=gLimit.b_cut_cut_max.val
-  }
-  if(2==S16_b2_cut_mod.USER_MODE.val)
-  {
-    sys1=gLimit.b_cut_sci_max.val
-  }
-  if(3==S16_b2_cut_mod.USER_MODE.val)
-  {
-    sys1=gLimit.b_cut_biv_max.val
-  }
-  if(4==S16_b2_cut_mod.USER_MODE.val)
-  {
-    sys1=gLimit.b_cut_bir_max.val
-  }
-  // ============================================================
-  //                        POS OKUMA
-  // ============================================================
-  if(sys1>0&&j0.w>0)
-  {
-    sys0=tch0
-    sys0-=j0.x
-    if(sys0<0)
+    sonuc.val=tch0
+    sonuc.val-=j0.x
+    if(sonuc.val<0)
     {
-      sys0=0
+      sonuc.val=0
     }
-    if(sys0>j0.w)
+    if(sonuc.val>j0.w)
     {
-      sys0=j0.w
+      sonuc.val=j0.w
     }
-    // watt = (pixel * max) / genişlik
-    sys0*=sys1
-    sys0/=j0.w
-    sys0+=2
-    sys0/=5
-    sys0*=5
-    if(sys0<10)
+    // watt = (pixel * maks) / genişlik, 5 watt adımları için yuvarlanmış
+    sonuc.val*=maxW.val
+    sonuc.val/=j0.w
+    sonuc.val+=2
+    sonuc.val/=5
+    sonuc.val*=5
+    if(sonuc.val<10)
     {
-      sys0=10
+      sonuc.val=10
     }
-    if(sys0>sys1)
+    if(sonuc.val>maxW.val)
     {
-      sys0=sys1
+      sonuc.val=maxW.val
     }
-    USER_VALUE.val=sys0
+    USER_VALUE.val=sonuc.val
     n1.val=USER_VALUE.val
-    // yuvarlanmış watt üzerinden j0.val tekrar hesaplıyoruz
-    sys0*=100
-    sys2=sys1
-    sys2/=2
-    sys0+=sys2
-    sys0/=sys1
-    if(sys0>100)
+    sonuc.val*=100
+    sonuc.val+=halfW.val
+    sonuc.val/=maxW.val
+    if(sonuc.val>100)
     {
-      sys0=100
+      sonuc.val=100
     }
-    j0.val=sys0
+    j0.val=sonuc.val
   }
 
 on bi2cutarti.timer:
-  sys1=0
-  if(1==S16_b2_cut_mod.USER_MODE.val)
+  if(USER_VALUE.val<maxW.val)
   {
-    sys1=gLimit.b_cut_cut_max.val
-  }
-  if(2==S16_b2_cut_mod.USER_MODE.val)
-  {
-    sys1=gLimit.b_cut_sci_max.val
-  }
-  if(3==S16_b2_cut_mod.USER_MODE.val)
-  {
-    sys1=gLimit.b_cut_biv_max.val
-  }
-  if(4==S16_b2_cut_mod.USER_MODE.val)
-  {
-    sys1=gLimit.b_cut_bir_max.val
-  }
-  if(S14_b2_cut_wat.USER_VALUE.val<sys1)
-  {
-    S14_b2_cut_wat.USER_VALUE.val=S14_b2_cut_wat.USER_VALUE.val+5
-    if(S14_b2_cut_wat.USER_VALUE.val>sys1)
+    USER_VALUE.val+=5
+    if(USER_VALUE.val>maxW.val)
     {
-      S14_b2_cut_wat.USER_VALUE.val=sys1
+      USER_VALUE.val=maxW.val
     }
-    if(sys1>0)
+    if(maxW.val>0)
     {
-      sys0=S14_b2_cut_wat.USER_VALUE.val
-      sys0*=100
-      sys0/=sys1
-      if(sys0>100)
+      sonuc.val=USER_VALUE.val
+      sonuc.val*=100
+      sonuc.val+=halfW.val
+      sonuc.val/=maxW.val
+      if(sonuc.val>100)
       {
-        sys0=100
+        sonuc.val=100
       }
-      j0.val=sys0
+      j0.val=sonuc.val
     }
   }
 
 on bi2cuteksi.timer:
-  if(S14_b2_cut_wat.USER_VALUE.val>10)
+  if(USER_VALUE.val>10)
   {
-    S14_b2_cut_wat.USER_VALUE.val=S14_b2_cut_wat.USER_VALUE.val-5
-    sys1=0
-    if(1==S16_b2_cut_mod.USER_MODE.val)
+    USER_VALUE.val-=5
+    if(maxW.val>0)
     {
-      sys1=gLimit.b_cut_cut_max.val
-    }
-    if(2==S16_b2_cut_mod.USER_MODE.val)
-    {
-      sys1=gLimit.b_cut_sci_max.val
-    }
-    if(3==S16_b2_cut_mod.USER_MODE.val)
-    {
-      sys1=gLimit.b_cut_biv_max.val
-    }
-    if(4==S16_b2_cut_mod.USER_MODE.val)
-    {
-      sys1=gLimit.b_cut_bir_max.val
-    }
-    if(sys1>0)
-    {
-      sys0=S14_b2_cut_wat.USER_VALUE.val
-      sys0*=100
-      sys0/=sys1
-      if(sys0>100)
+      sonuc.val=USER_VALUE.val
+      sonuc.val*=100
+      sonuc.val+=halfW.val
+      sonuc.val/=maxW.val
+      if(sonuc.val>100)
       {
-        sys0=100
+        sonuc.val=100
       }
-      j0.val=sys0
+      j0.val=sonuc.val
     }
   }

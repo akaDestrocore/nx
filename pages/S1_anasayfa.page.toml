@@ -490,42 +490,6 @@ pco = "#ffffff"
 txt = "Max.Watt"
 
 [[component]]
-name = "n8"
-type = "number"
-vscope = 1
-aph = 0
-x = 437
-y = 17
-w = 69
-h = 41
-bco = "#000000"
-pco = "#ffffff"
-
-[[component]]
-name = "n9"
-type = "number"
-vscope = 1
-aph = 0
-x = 511
-y = 15
-w = 79
-h = 41
-bco = "#000000"
-pco = "#ffffff"
-
-[[component]]
-name = "n10"
-type = "number"
-vscope = 1
-aph = 0
-x = 598
-y = 16
-w = 73
-h = 41
-bco = "#000000"
-pco = "#ffffff"
-
-[[component]]
 name = "wav0"
 type = "audio"
 vid = "sound-00"
@@ -536,3 +500,7 @@ stim = 1000
 [[component]]
 name = "fs0"
 type = "file-stream"
+
+[[component]]
+name = "maxW"
+type = "variable"

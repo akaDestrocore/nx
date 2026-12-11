@@ -19,7 +19,13 @@ on S5_m1_cog_mod.load:
   vis t9,gFeatures.m1_coag_fulgur.val
   // -------------------------------------
   basilan_mod.val=USER_MODE.val
-  n1.val=S2_m1_cut_watt.USER_VALUE.val
+  if(5!=S3_m1_cut_mod.USER_MODE.val&&6!=S3_m1_cut_mod.USER_MODE.val)
+  {
+      n1.val=S2_m1_cut_watt.USER_VALUE.val
+  }else
+  {
+      n1.val=S31_endo_ayar.CUT_KADEME.val
+  }
   // ============================================================
   //                        MONO1 COAG MOD
   // ============================================================

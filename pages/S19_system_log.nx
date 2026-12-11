@@ -72,1143 +72,155 @@ on S19_system_log.load:
 
 on S19_system_log.loadend:
   play 0,0,0
-  //
-  if(S0_acilma.dil.val==1)
+  // her satır için tek bir arama işlemi
+  for(i.val=0;i.val<10;i.val+=1)
   {
-    if(n6.val==1)
-    {
-      t6.txt="Lütfen cilt ile nötr elektrot arasındaki teması kontrol edin."
-    }
-    if(n6.val==2)
-    {
-      t6.txt="Tek nötr elektrot seçtiniztek nötr elektrot takılı olduğunu kontrol edin."
-    }
-    if(n6.val==3)
-    {
-      t6.txt="Tek nötr elektrot takılı, ancak cihaz çift modda.Lütfen ayarları buna göre düzeltin."
-    }
-    if(n6.val==4)
-    {
-      t6.txt="Ayak pedalı atanmamış."
-    }
-    if(n6.val==5)
-    {
-      t6.txt="Bipolar uç kısa devre yaptı, aşırı yük algılandı.Enerji kesildi.Cihazı yeniden başlatın."
-    }
-    if(n6.val==6)
-    {
-      t6.txt="Monopolar 1 terminali kısa devre yaptı, aşırı yük algılandı.Cihazıyeniden başlatın"
-    }
-    if(n6.val==7)
-    {
-      t6.txt="Monopolar 2 terminali kısa devre yaptı, aşırı yük algılandı.Cihazıyeniden başlatın."
-    }
-    if(n6.val==8)
-    {
-      t6.txt="Bipolar modülü arızalandı.Güç kapatıldı.Teknik servis ile iletişime geçin."
-    }
-    if(n6.val==9)
-    {
-      t6.txt="Monopolar modülü arızalandı.Güç kapatıldı.Teknik servis ile iletişime geçin."
-    }
-    if(n6.val==10)
-    {
-      t6.txt="Yüksek voltaj güç modülü arızalandı.Teknik servis ile iletişime geçin."
-    }
-    if(n6.val==11)
-    {
-      t6.txt="Radyo frekans düşük güç modülü arızalandı.Teknik servis ile iletişimegeçin."
-    }
-    if(n6.val==12)
-    {
-      t6.txt="Radyo frekans modülü arızalandı.Güç kapatıldı.Teknik servis ile iletişime geçin."
-    }
-    if(n6.val==13)
-    {
-      t6.txt="Ayak pedalı seçili.Monopolar kalemde butonlara basıldı."
-    }
-    if(n6.val==14)
-    {
-      t6.txt="Çiftli ayak pedalında cut ve coag butonlarına aynı anda basıldı."
-    }
-    //
-    if(n12.val==1)
-    {
-      t7.txt="Lütfen cilt ile nötr elektrot arasındaki teması kontrol edin."
-    }
-    if(n12.val==2)
-    {
-      t7.txt="Tek nötr elektrot  seçtiniztek nötr elektrot takılı olduğunu kontrol edin."
-    }
-    if(n12.val==3)
-    {
-      t7.txt="Tek nötr elektrot takılı, ancak cihaz çift modda.Lütfen ayarları buna göre düzeltin."
-    }
-    if(n12.val==4)
-    {
-      t7.txt="Ayak pedalı atanmamış."
-    }
-    if(n12.val==5)
-    {
-      t7.txt="Bipolar uç kısa devre yaptı, aşırı yük algılandı.Enerji kesildi.Cihazı yeniden başlatın."
-    }
-    if(n12.val==6)
-    {
-      t7.txt="Monopolar 1 terminali kısa devre yaptı, aşırı yük algılandı.Cihazıyeniden başlatın."
-    }
-    if(n12.val==7)
-    {
-      t7.txt="Monopolar 2 terminali kısa devre yaptı, aşırı yük algılandı.Cihazıyeniden başlatın."
-    }
-    if(n12.val==8)
-    {
-      t7.txt="Bipolar modülü arızalandı.Güç kapatıldı.Teknik servis ile iletişime geçin."
-    }
-    if(n12.val==9)
-    {
-      t7.txt="Monopolar modülü arızalandı.Güç kapatıldı.Teknik servis ile iletişime geçin."
-    }
-    if(n12.val==10)
-    {
-      t7.txt="Yüksek voltaj güç modülü arızalandı.Teknik servis ile iletişime geçin."
-    }
-    if(n12.val==11)
-    {
-      t7.txt="Radyo frekans düşük güç modülü arızalandı.Teknik servis ile iletişimegeçin."
-    }
-    if(n12.val==12)
-    {
-      t7.txt="Radyo frekans modülü arızalandı.Güç kapatıldı.Teknik servis ile iletişime geçin."
-    }
-    if(n12.val==13)
-    {
-      t7.txt="Ayak pedalı seçili.Monopolar kalemde butonlara basıldı."
-    }
-    if(n12.val==14)
-    {
-      t7.txt="Çiftli ayak pedalında cut ve coag butonlarına aynı anda basıldı."
-    }
-    if(n18.val==1)
-    {
-      t8.txt="Lütfen cilt ile nötr elektrot (hasta plakası) arasındaki teması kontrol edin."
-    }
-    if(n18.val==2)
-    {
-      t8.txt="Tek nötr elektrot seçtiniztek nötr elektrot takılı olduğunu kontrol edin."
-    }
-    if(n18.val==3)
-    {
-      t8.txt="Tek nötr elektrot takılı, ancak cihaz çift modda.Lütfen ayarları buna göre düzeltin."
-    }
-    if(n18.val==4)
-    {
-      t8.txt="Ayak pedalı atanmamış."
-    }
-    if(n18.val==5)
-    {
-      t8.txt="Bipolar uç kısa devre yaptı, aşırı yük algılandı.Enerji kesildi.Cihazı yeniden başlatın."
-    }
-    if(n18.val==6)
-    {
-      t8.txt="Monopolar 1 terminali kısa devre yaptı, aşırı yük algılandı.Cihazıyeniden başlatın."
-    }
-    if(n18.val==7)
-    {
-      t8.txt="Monopolar 2 terminali kısa devre yaptı, aşırı yük algılandı.Cihazıyeniden başlatın."
-    }
-    if(n18.val==8)
-    {
-      t8.txt="Bipolar modülü arızalandı.Güç kapatıldı.Teknik servis ile iletişime geçin."
-    }
-    if(n18.val==9)
-    {
-      t8.txt="Monopolar modülü arızalandı.Güç kapatıldı.Teknik servis ile iletişime geçin."
-    }
-    if(n18.val==10)
-    {
-      t8.txt="Yüksek voltaj güç modülü arızalandı.Teknik servis ile iletişime  geçin."
-    }
-    if(n18.val==11)
-    {
-      t8.txt="Radyo frekans düşük güç modülü arızalandı.Teknik servis ile iletişimegeçin."
-    }
-    if(n18.val==12)
-    {
-      t8.txt="Radyo frekans modülü arızalandı.Güç kapatıldı.Teknik servis ile iletişime geçin."
-    }
-    if(n18.val==13)
-    {
-      t8.txt="Ayak pedalı seçili.Monopolar kalemde butonlara basıldı."
-    }
-    if(n18.val==14)
-    {
-      t8.txt="Çiftli ayak pedalında cut ve coag butonlarına aynı anda basıldı."
-    }
-    if(n24.val==1)
-    {
-      t9.txt="Lütfen cilt ile nötr elektrot (hasta plakası) arasındaki teması kontrol edin."
-    }
-    if(n24.val==2)
-    {
-      t9.txt="Tek nötr elektrot seçtiniztek nötr elektrot takılı olduğunu kontrol edin."
-    }
-    if(n24.val==3)
-    {
-      t9.txt="Tek nötr elektrot takılı, ancak cihaz çift modda.Lütfen ayarları buna göre düzeltin."
-    }
-    if(n24.val==4)
-    {
-      t9.txt="Ayak pedalı atanmamış."
-    }
-    if(n24.val==5)
-    {
-      t9.txt="Bipolar uç kısa devre yaptı, aşırı yük algılandı.Enerji kesildi.Cihazı yeniden başlatın."
-    }
-    if(n24.val==6)
-    {
-      t9.txt="Monopolar 1 terminali kısa devre yaptı, aşırı yük algılandı.Cihazıyeniden başlatın."
-    }
-    if(n24.val==7)
-    {
-      t9.txt="Monopolar 2 terminali kısa devre yaptı, aşırı yük algılandı.Cihazıyeniden başlatın."
-    }
-    if(n24.val==8)
-    {
-      t9.txt="Bipolar modülü arızalandı.Güç kapatıldı.Teknik servis ile iletişime geçin."
-    }
-    if(n24.val==9)
-    {
-      t9.txt="Monopolar modülü arızalandı.Güç kapatıldı.Teknik servis ile iletişime geçin."
-    }
-    if(n24.val==10)
-    {
-      t9.txt="Yüksek voltaj güç modülü arızalandı.Teknik servis ile iletişime geçin."
-    }
-    if(n24.val==11)
-    {
-      t9.txt="Radyo frekans düşük güç modülü arızalandı.Teknik servis ile iletişimegeçin."
-    }
-    if(n24.val==12)
-    {
-      t9.txt="Radyo frekans modülü arızalandı.Güç kapatıldı.Teknik servis ile iletişime geçin."
-    }
-    if(n24.val==13)
-    {
-      t9.txt="Ayak pedalı seçili.Monopolar kalemde butonlara basıldı."
-    }
-    if(n24.val==14)
-    {
-      t9.txt="Çiftli ayak pedalında cut ve coag butonlarına aynı anda basıldı."
-    }
-    if(n30.val==1)
-    {
-      t10.txt="Lütfen cilt ile nötr elektrot (hasta plakası) arasındaki teması kontrol edin."
-    }
-    if(n30.val==2)
-    {
-      t10.txt="Tek nötr elektrot seçtiniztek nötr elektrot takılı olduğunu kontrol edin."
-    }
-    if(n30.val==3)
-    {
-      t10.txt="Tek nötr elektrot takılı, ancak cihaz çift modda.Lütfen ayarları buna göre düzeltin."
-    }
-    if(n30.val==4)
-    {
-      t10.txt="Ayak pedalı atanmamış."
-    }
-    if(n30.val==5)
-    {
-      t10.txt="Bipolar uç kısa devre yaptı, aşırı yük algılandı.Enerji kesildi.Cihazı yeniden başlatın."
-    }
-    if(n30.val==6)
-    {
-      t10.txt="Monopolar 1 terminali kısa devre yaptı, aşırı yük algılandı.Cihazıyeniden başlatın."
-    }
-    if(n30.val==7)
-    {
-      t10.txt="Monopolar 2 terminali kısa devre yaptı, aşırı yük algılandı.Cihazıyeniden başlatın."
-    }
-    if(n30.val==8)
-    {
-      t10.txt="Bipolar modülü arızalandı.Güç kapatıldı.Teknik servis ile iletişime geçin."
-    }
-    if(n30.val==9)
-    {
-      t10.txt="Monopolar modülü arızalandı.Güç kapatıldı.Teknik servis ile iletişime geçin."
-    }
-    if(n30.val==10)
-    {
-      t10.txt="Yüksek voltaj güç modülü arızalandı.Teknik servis ile iletişime geçin."
-    }
-    if(n30.val==11)
-    {
-      t10.txt="Radyo frekans düşük güç modülü arızalandı.Teknik servis ile iletişimegeçin."
-    }
-    if(n30.val==12)
-    {
-      t10.txt="Radyo frekans modülü arızalandı.Güç kapatıldı.Teknik servis ile iletişime geçin."
-    }
-    if(n30.val==13)
-    {
-      t10.txt="Ayak pedalı seçili.Monopolar kalemde butonlara basıldı."
-    }
-    if(n30.val==14)
-    {
-      t10.txt="Çiftli ayak pedalında cut ve coag butonlarına aynı anda basıldı."
-    }
-    if(n36.val==1)
-    {
-      t11.txt="Lütfen cilt ile nötr elektrot (hasta plakası) arasındaki teması kontrol edin."
-    }
-    if(n36.val==2)
-    {
-      t11.txt="Tek nötr elektrot seçtiniztek nötr elektrot takılı olduğunu kontrol edin."
-    }
-    if(n36.val==3)
-    {
-      t11.txt="Tek nötr elektrot takılı, ancak cihaz çift modda.Lütfen ayarları buna göre düzeltin."
-    }
-    if(n36.val==4)
-    {
-      t11.txt="Ayak pedalı atanmamış."
-    }
-    if(n36.val==5)
-    {
-      t11.txt="Bipolar uç kısa devre yaptı, aşırı yük algılandı.Enerji kesildi.Cihazı yeniden başlatın."
-    }
-    if(n36.val==6)
-    {
-      t11.txt="Monopolar 1 terminali kısa devre yaptı, aşırı yük algılandı.Cihazıyeniden başlatın."
-    }
-    if(n36.val==7)
-    {
-      t11.txt="Monopolar 2 terminali kısa devre yaptı, aşırı yük algılandı.Cihazıyeniden başlatın."
-    }
-    if(n36.val==8)
-    {
-      t11.txt="Bipolar modülü arızalandı.Güç kapatıldı.Teknik servis ile iletişime geçin."
-    }
-    if(n36.val==9)
-    {
-      t11.txt="Monopolar modülü arızalandı.Güç kapatıldı.Teknik servis ile iletişime geçin."
-    }
-    if(n36.val==10)
-    {
-      t11.txt="Yüksek voltaj güç modülü arızalandı.Teknik servis ile iletişime geçin."
-    }
-    if(n36.val==11)
-    {
-      t11.txt="Radyo frekans düşük güç modülü arızalandı.Teknik servis ile iletişimegeçin."
-    }
-    if(n36.val==12)
-    {
-      t11.txt="Radyo frekans modülü arızalandı.Güç kapatıldı.Teknik servis ile iletişime geçin."
-    }
-    if(n36.val==13)
-    {
-      t11.txt="Ayak pedalı seçili.Monopolar kalemde butonlara basıldı."
-    }
-    if(n36.val==14)
-    {
-      t11.txt="Çiftli ayak pedalında cut ve coag butonlarına aynı anda basıldı."
-    }
-    if(n42.val==1)
-    {
-      t12.txt="Lütfen cilt ile nötr elektrot (hasta plakası) arasındaki teması kontrol edin."
-    }
-    if(n42.val==2)
-    {
-      t12.txt="Tek nötr elektrot seçtiniztek nötr elektrot takılı olduğunu kontrol edin."
-    }
-    if(n42.val==3)
-    {
-      t12.txt="Tek nötr elektrot takılı, ancak cihaz çift modda.Lütfen ayarları buna göre düzeltin."
-    }
-    if(n42.val==4)
-    {
-      t12.txt="Ayak pedalı atanmamış."
-    }
-    if(n42.val==5)
-    {
-      t12.txt="Bipolar uç kısa devre yaptı, aşırı yük algılandı.Enerji kesildi.Cihazı yeniden başlatın."
-    }
-    if(n42.val==6)
-    {
-      t12.txt="Monopolar 1 terminali kısa devre yaptı, aşırı yük algılandı.Cihazıyeniden başlatın."
-    }
-    if(n42.val==7)
-    {
-      t12.txt="Monopolar 2 terminali kısa devre yaptı, aşırı yük algılandı.Cihazıyeniden başlatın."
-    }
-    if(n42.val==8)
-    {
-      t12.txt="Bipolar modülü arızalandı.Güç kapatıldı.Teknik servis ile iletişime geçin."
-    }
-    if(n42.val==9)
-    {
-      t12.txt="Monopolar modülü arızalandı.Güç kapatıldı.Teknik servis ile iletişime geçin."
-    }
-    if(n42.val==10)
-    {
-      t12.txt="Yüksek voltaj güç modülü arızalandı.Teknik servis ile iletişime geçin."
-    }
-    if(n42.val==11)
-    {
-      t12.txt="Radyo frekans düşük güç modülü arızalandı.Teknik servis ile iletişimegeçin."
-    }
-    if(n42.val==12)
-    {
-      t12.txt="Radyo frekans modülü arızalandı.Güç kapatıldı.Teknik servis ile iletişime geçin."
-    }
-    if(n42.val==13)
-    {
-      t12.txt="Ayak pedalı seçili.Monopolar kalemde butonlara basıldı."
-    }
-    if(n42.val==14)
-    {
-      t12.txt="Çiftli ayak pedalında cut ve coag butonlarına aynı anda basıldı."
-    }
-    if(n48.val==1)
-    {
-      t13.txt="Lütfen cilt ile nötr elektrot (hasta plakası) arasındaki teması kontrol edin."
-    }
-    if(n48.val==2)
-    {
-      t13.txt="Tek nötr elektrot seçtiniztek nötr elektrot takılı olduğunu kontrol edin."
-    }
-    if(n48.val==3)
-    {
-      t13.txt="Tek nötr elektrot takılı, ancak cihaz çift modda.Lütfen ayarları buna göre düzeltin."
-    }
-    if(n48.val==4)
-    {
-      t13.txt="Ayak pedalı atanmamış."
-    }
-    if(n48.val==5)
-    {
-      t13.txt="Bipolar uç kısa devre yaptı, aşırı yük algılandı.Enerji kesildi.Cihazı yeniden başlatın."
-    }
-    if(n48.val==6)
-    {
-      t13.txt="Monopolar 1 terminali kısa devre yaptı, aşırı yük algılandı.Cihazıyeniden başlatın."
-    }
-    if(n48.val==7)
-    {
-      t13.txt="Monopolar 2 terminali kısa devre yaptı, aşırı yük algılandı.Cihazıyeniden başlatın."
-    }
-    if(n48.val==8)
-    {
-      t13.txt="Bipolar modülü arızalandı.Güç kapatıldı.Teknik servis ile iletişime geçin."
-    }
-    if(n48.val==9)
-    {
-      t13.txt="Monopolar modülü arızalandı.Güç kapatıldı.Teknik servis ile iletişime geçin."
-    }
-    if(n48.val==10)
-    {
-      t13.txt="Yüksek voltaj güç modülü arızalandı.Teknik servis ile iletişime geçin."
-    }
-    if(n48.val==11)
-    {
-      t13.txt="Radyo frekans düşük güç modülü arızalandı.Teknik servis ile iletişimegeçin."
-    }
-    if(n48.val==12)
-    {
-      t13.txt="Radyo frekans modülü arızalandı.Güç kapatıldı.Teknik servis ile iletişime geçin."
-    }
-    if(n48.val==13)
-    {
-      t13.txt="Ayak pedalı seçili.Monopolar kalemde butonlara basıldı."
-    }
-    if(n48.val==14)
-    {
-      t13.txt="Çiftli ayak pedalında cut ve coag butonlarına aynı anda basıldı."
-    }
-    if(n54.val==1)
-    {
-      t14.txt="Lütfen cilt ile nötr elektrot (hasta plakası) arasındaki teması kontrol edin."
-    }
-    if(n54.val==2)
-    {
-      t14.txt="Tek nötr elektrot seçtiniztek nötr elektrot takılı olduğunu kontrol edin."
-    }
-    if(n54.val==3)
-    {
-      t14.txt="Tek nötr elektrot takılı, ancak cihaz çift modda.Lütfen ayarları buna göre düzeltin."
-    }
-    if(n54.val==4)
-    {
-      t14.txt="Ayak pedalı atanmamış."
-    }
-    if(n54.val==5)
-    {
-      t14.txt="Bipolar uç kısa devre yaptı, aşırı yük algılandı.Enerji kesildi.Cihazı yeniden başlatın."
-    }
-    if(n54.val==6)
-    {
-      t14.txt="Monopolar 1 terminali kısa devre yaptı, aşırı yük algılandı.Cihazıyeniden başlatın."
-    }
-    if(n54.val==7)
-    {
-      t14.txt="Monopolar 2 terminali kısa devre yaptı, aşırı yük algılandı.Cihazıyeniden başlatın."
-    }
-    if(n54.val==8)
-    {
-      t14.txt="Bipolar modülü arızalandı.Güç kapatıldı.Teknik servis ile iletişime geçin."
-    }
-    if(n54.val==9)
-    {
-      t14.txt="Monopolar modülü arızalandı.Güç kapatıldı.Teknik servis ile iletişime geçin."
-    }
-    if(n54.val==10)
-    {
-      t14.txt="Yüksek voltaj güç modülü arızalandı.Teknik servis ile iletişime geçin."
-    }
-    if(n54.val==11)
-    {
-      t14.txt="Radyo frekans düşük güç modülü arızalandı.Teknik servis ile iletişimegeçin."
-    }
-    if(n54.val==12)
-    {
-      t14.txt="Radyo frekans modülü arızalandı.Güç kapatıldı.Teknik servis ile iletişime geçin."
-    }
-    if(n54.val==13)
-    {
-      t14.txt="Ayak pedalı seçili.Monopolar kalemde butonlara basıldı."
-    }
-    if(n54.val==14)
-    {
-      t14.txt="Çiftli ayak pedalında cut ve coag butonlarına aynı anda basıldı."
-    }
-    if(n60.val==1)
-    {
-      t15.txt="Lütfen cilt ile nötr elektrot (hasta plakası) arasındaki teması kontrol edin."
-    }
-    if(n60.val==2)
-    {
-      t15.txt="Tek nötr elektrot seçtiniztek nötr elektrot takılı olduğunu kontrol edin."
-    }
-    if(n60.val==3)
-    {
-      t15.txt="Tek nötr elektrot takılı, ancak cihaz çift modda.Lütfen ayarları buna göre düzeltin."
-    }
-    if(n60.val==4)
-    {
-      t15.txt="Ayak pedalı atanmamış."
-    }
-    if(n60.val==5)
-    {
-      t15.txt="Bipolar uç kısa devre yaptı, aşırı yük algılandı.Enerji kesildi.Cihazı yeniden başlatın."
-    }
-    if(n60.val==6)
-    {
-      t15.txt="Monopolar 1 terminali kısa devre yaptı, aşırı yük algılandı.Cihazı yeniden başlatın."
-    }
-    if(n60.val==7)
-    {
-      t15.txt="Monopolar 2 terminali kısa devre yaptı, aşırı yük algılandı.Cihazıyeniden başlatın."
-    }
-    if(n60.val==8)
-    {
-      t15.txt="Bipolar modülü arızalandı.Güç kapatıldı.Teknik servis ile iletişime geçin."
-    }
-    if(n60.val==9)
-    {
-      t15.txt="Monopolar modülü arızalandı.Güç kapatıldı.Teknik servis ile iletişime geçin."
-    }
-    if(n60.val==10)
-    {
-      t15.txt="Yüksek voltaj güç modülü arızalandı.Teknik servis ile iletişime geçin."
-    }
-    if(n60.val==11)
-    {
-      t15.txt="Radyo frekans düşük güç modülü arızalandı.Teknik servis ile iletişimegeçin."
-    }
-    if(n60.val==12)
-    {
-      t15.txt="Radyo frekans modülü arızalandı.Güç kapatıldı.Teknik servis ile iletişime geçin."
-    }
-    if(n60.val==13)
-    {
-      t15.txt="Ayak pedalı seçili.Monopolar kalemde butonlara basıldı."
-    }
-    if(n60.val==14)
-    {
-      t15.txt="Çiftli ayak pedalında cut ve coag butonlarına aynı anda basıldı."
-    }
-  }
-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  //---------------------------------------ingilizce--------------------------------------------------
-  if(S0_acilma.dil.val==2)
-  {
-    if(n6.val==1)
-    {
-      t6.txt="Please check the contact between the skin and the neutral electrode."
-    }
-    if(n6.val==2)
-    {
-      t6.txt="Single neutral electrode selected. Please check that only one is connected."
-    }
-    if(n6.val==3)
-    {
-      t6.txt="Single neutral electrode connected, but device is in dual mode. Please adjust settings."
-    }
-    if(n6.val==4)
-    {
-      t6.txt="Foot pedal not assigned."
-    }
-    if(n6.val==5)
-    {
-      t6.txt="Bipolar tip short-circuited, overload detected. Power cut. Please restart the device."
-    }
-    if(n6.val==6)
-    {
-      t6.txt="Monopolar 1 terminal short-circuited, overload detected. Please restart the device."
-    }
-    if(n6.val==7)
-    {
-      t6.txt="Monopolar 2 terminal short-circuited, overload detected. Please restart the device."
-    }
-    if(n6.val==8)
-    {
-      t6.txt="Bipolar module failed. Power shut down. Contact technical service."
-    }
-    if(n6.val==9)
-    {
-      t6.txt="Monopolar module failed. Power shut down. Contact technical service."
-    }
-    if(n6.val==10)
-    {
-      t6.txt="High voltage power module failed. Contact technical service."
-    }
-    if(n6.val==11)
-    {
-      t6.txt="RF low power module failed. Contact technical service."
-    }
-    if(n6.val==12)
-    {
-      t6.txt="Radio frequency module failed. Power shut down. Contact technical service."
-    }
-    if(n6.val==13)
-    {
-      t6.txt="Foot pedal selected. Buttons pressed on monopolar pen."
-    }
-    if(n6.val==14)
-    {
-      t6.txt="Cut and coag buttons pressed simultaneously on dual foot pedal."
-    }
-    //-------------------------------------------------------------------------------------------------------------
-    if(n12.val==1)
-    {
-      t7.txt="Please check the contact between the skin and the neutral electrode."
-    }
-    if(n12.val==2)
-    {
-      t7.txt="Single neutral electrode selected. Please check that only one is connected."
-    }
-    if(n12.val==3)
-    {
-      t7.txt="Single neutral electrode connected, but device is in dual mode. Please adjust settings."
-    }
-    if(n12.val==4)
-    {
-      t7.txt="Foot pedal not assigned."
-    }
-    if(n12.val==5)
-    {
-      t7.txt="Bipolar tip short-circuited, overload detected. Power cut. Please restart the device."
-    }
-    if(n12.val==6)
-    {
-      t7.txt="Monopolar 1 terminal short-circuited, overload detected. Please restart the device."
-    }
-    if(n12.val==7)
-    {
-      t7.txt="Monopolar 2 terminal short-circuited, overload detected. Please restart the device."
-    }
-    if(n12.val==8)
-    {
-      t7.txt="Bipolar module failed. Power shut down. Contact technical service."
-    }
-    if(n12.val==9)
-    {
-      t7.txt="Monopolar module failed. Power shut down. Contact technical service."
-    }
-    if(n12.val==10)
-    {
-      t7.txt="High voltage power module failed. Contact technical service."
-    }
-    if(n12.val==11)
-    {
-      t7.txt="RF low power module failed. Contact technical service."
-    }
-    if(n12.val==12)
-    {
-      t7.txt="Radio frequency module failed. Power shut down. Contact technical service."
-    }
-    if(n12.val==13)
-    {
-      t7.txt="Foot pedal selected. Buttons pressed on monopolar pen."
-    }
-    if(n12.val==14)
-    {
-      t7.txt="Cut and coag buttons pressed simultaneously on dual foot pedal."
-    }
-    //---------------------------------------------------------------------------------------------------------------------
-    if(n18.val==1)
-    {
-      t8.txt="Please check the contact between the skin and the neutral electrode."
-    }
-    if(n18.val==2)
-    {
-      t8.txt="Single neutral electrode selected. Please check that only one is connected."
-    }
-    if(n18.val==3)
-    {
-      t8.txt="Single neutral electrode connected, but device is in dual mode. Please adjust settings."
-    }
-    if(n18.val==4)
-    {
-      t8.txt="Foot pedal not assigned."
-    }
-    if(n18.val==5)
-    {
-      t8.txt="Bipolar tip short-circuited, overload detected. Power cut. Please restart the device."
-    }
-    if(n18.val==6)
-    {
-      t8.txt="Monopolar 1 terminal short-circuited, overload detected. Please restart the device."
-    }
-    if(n18.val==7)
-    {
-      t8.txt="Monopolar 2 terminal short-circuited, overload detected. Please restart the device."
-    }
-    if(n18.val==8)
-    {
-      t8.txt="Bipolar module failed. Power shut down. Contact technical service."
-    }
-    if(n18.val==9)
-    {
-      t8.txt="Monopolar module failed. Power shut down. Contact technical service."
-    }
-    if(n18.val==10)
-    {
-      t8.txt="High voltage power module failed. Contact technical service."
-    }
-    if(n18.val==11)
-    {
-      t8.txt="RF low power module failed. Contact technical service."
-    }
-    if(n18.val==12)
-    {
-      t8.txt="Radio frequency module failed. Power shut down. Contact technical service."
-    }
-    if(n18.val==13)
-    {
-      t8.txt="Foot pedal selected. Buttons pressed on monopolar pen."
-    }
-    if(n18.val==14)
-    {
-      t8.txt="Cut and coag buttons pressed simultaneously on dual foot pedal."
-    }
-    //--------------------------------------------------------------------------------------------------------------
-    if(n24.val==1)
-    {
-      t9.txt="Please check the contact between the skin and the neutral electrode."
-    }
-    if(n24.val==2)
-    {
-      t9.txt="Single neutral electrode selected. Please check that only one is connected."
-    }
-    if(n24.val==3)
-    {
-      t9.txt="Single neutral electrode connected, but device is in dual mode. Please adjust settings."
-    }
-    if(n24.val==4)
-    {
-      t9.txt="Foot pedal not assigned."
-    }
-    if(n24.val==5)
-    {
-      t9.txt="Bipolar tip short-circuited, overload detected. Power cut. Please restart the device."
-    }
-    if(n24.val==6)
-    {
-      t9.txt="Monopolar 1 terminal short-circuited, overload detected. Please restart the device."
-    }
-    if(n24.val==7)
-    {
-      t9.txt="Monopolar 2 terminal short-circuited, overload detected. Please restart the device."
-    }
-    if(n24.val==8)
-    {
-      t9.txt="Bipolar module failed. Power shut down. Contact technical service."
-    }
-    if(n24.val==9)
-    {
-      t9.txt="Monopolar module failed. Power shut down. Contact technical service."
-    }
-    if(n24.val==10)
-    {
-      t9.txt="High voltage power module failed. Contact technical service."
-    }
-    if(n24.val==11)
-    {
-      t9.txt="RF low power module failed. Contact technical service."
-    }
-    if(n24.val==12)
-    {
-      t9.txt="Radio frequency module failed. Power shut down. Contact technical service."
-    }
-    if(n24.val==13)
-    {
-      t9.txt="Foot pedal selected. Buttons pressed on monopolar pen."
-    }
-    if(n24.val==14)
-    {
-      t9.txt="Cut and coag buttons pressed simultaneously on dual foot pedal."
-    }
-    //--------------------------------------------------------------------------------------------------------------------
-    if(n30.val==1)
-    {
-      t10.txt="Please check the contact between the skin and the neutral electrode."
-    }
-    if(n30.val==2)
-    {
-      t10.txt="Single neutral electrode selected. Please check that only one is connected."
-    }
-    if(n30.val==3)
-    {
-      t10.txt="Single neutral electrode connected, but device is in dual mode. Please adjust settings."
-    }
-    if(n30.val==4)
-    {
-      t10.txt="Foot pedal not assigned."
-    }
-    if(n30.val==5)
-    {
-      t10.txt="Bipolar tip short-circuited, overload detected. Power cut. Please restart the device."
-    }
-    if(n30.val==6)
-    {
-      t10.txt="Monopolar 1 terminal short-circuited, overload detected. Please restart the device."
-    }
-    if(n30.val==7)
-    {
-      t10.txt="Monopolar 2 terminal short-circuited, overload detected. Please restart the device."
-    }
-    if(n30.val==8)
-    {
-      t10.txt="Bipolar module failed. Power shut down. Contact technical service."
-    }
-    if(n30.val==9)
-    {
-      t10.txt="Monopolar module failed. Power shut down. Contact technical service."
-    }
-    if(n30.val==10)
-    {
-      t10.txt="High voltage power module failed. Contact technical service."
-    }
-    if(n30.val==11)
-    {
-      t10.txt="RF low power module failed. Contact technical service."
-    }
-    if(n30.val==12)
-    {
-      t10.txt="Radio frequency module failed. Power shut down. Contact technical service."
-    }
-    if(n30.val==13)
-    {
-      t10.txt="Foot pedal selected. Buttons pressed on monopolar pen."
-    }
-    if(n30.val==14)
-    {
-      t10.txt="Cut and coag buttons pressed simultaneously on dual foot pedal."
-    }
-    //-----------------------------------------------------------------------------------------------------------------------
-    if(n36.val==1)
-    {
-      t11.txt="Please check the contact between the skin and the neutral electrode."
-    }
-    if(n36.val==2)
-    {
-      t11.txt="Single neutral electrode selected. Please check that only one is connected."
-    }
-    if(n36.val==3)
-    {
-      t11.txt="Single neutral electrode connected, but device is in dual mode. Please adjust settings."
-    }
-    if(n36.val==4)
-    {
-      t11.txt="Foot pedal not assigned."
-    }
-    if(n36.val==5)
-    {
-      t11.txt="Bipolar tip short-circuited, overload detected. Power cut. Please restart the device."
-    }
-    if(n36.val==6)
-    {
-      t11.txt="Monopolar 1 terminal short-circuited, overload detected. Please restart the device."
-    }
-    if(n36.val==7)
-    {
-      t11.txt="Monopolar 2 terminal short-circuited, overload detected. Please restart the device."
-    }
-    if(n36.val==8)
-    {
-      t11.txt="Bipolar module failed. Power shut down. Contact technical service."
-    }
-    if(n36.val==9)
-    {
-      t11.txt="Monopolar module failed. Power shut down. Contact technical service."
-    }
-    if(n36.val==10)
-    {
-      t11.txt="High voltage power module failed. Contact technical service."
-    }
-    if(n36.val==11)
-    {
-      t11.txt="RF low power module failed. Contact technical service."
-    }
-    if(n36.val==12)
-    {
-      t11.txt="Radio frequency module failed. Power shut down. Contact technical service."
-    }
-    if(n36.val==13)
-    {
-      t11.txt="Foot pedal selected. Buttons pressed on monopolar pen."
-    }
-    if(n36.val==14)
-    {
-      t11.txt="Cut and coag buttons pressed simultaneously on dual foot pedal."
-    }
-    //-------------------------------------------------------------------------------------------------------------------------
-    if(n42.val==1)
-    {
-      t12.txt="Please check the contact between the skin and the neutral electrode."
-    }
-    if(n42.val==2)
-    {
-      t12.txt="Single neutral electrode selected. Please check that only one is connected."
-    }
-    if(n42.val==3)
-    {
-      t12.txt="Single neutral electrode connected, but device is in dual mode. Please adjust settings."
-    }
-    if(n42.val==4)
-    {
-      t12.txt="Foot pedal not assigned."
-    }
-    if(n42.val==5)
-    {
-      t12.txt="Bipolar tip short-circuited, overload detected. Power cut. Please restart the device."
-    }
-    if(n42.val==6)
-    {
-      t12.txt="Monopolar 1 terminal short-circuited, overload detected. Please restart the device."
-    }
-    if(n42.val==7)
-    {
-      t12.txt="Monopolar 2 terminal short-circuited, overload detected. Please restart the device."
-    }
-    if(n42.val==8)
-    {
-      t12.txt="Bipolar module failed. Power shut down. Contact technical service."
-    }
-    if(n42.val==9)
-    {
-      t12.txt="Monopolar module failed. Power shut down. Contact technical service."
-    }
-    if(n42.val==10)
-    {
-      t12.txt="High voltage power module failed. Contact technical service."
-    }
-    if(n42.val==11)
-    {
-      t12.txt="RF low power module failed. Contact technical service."
-    }
-    if(n42.val==12)
-    {
-      t12.txt="Radio frequency module failed. Power shut down. Contact technical service."
-    }
-    if(n42.val==13)
-    {
-      t12.txt="Foot pedal selected. Buttons pressed on monopolar pen."
-    }
-    if(n42.val==14)
-    {
-      t12.txt="Cut and coag buttons pressed simultaneously on dual foot pedal."
-    }
-    //-------------------------------------------------------------------------------------------------------------------
-    if(n48.val==1)
-    {
-      t13.txt="Please check the contact between the skin and the neutral electrode."
-    }
-    if(n48.val==2)
-    {
-      t13.txt="Single neutral electrode selected. Please check that only one is connected."
-    }
-    if(n48.val==3)
-    {
-      t13.txt="Single neutral electrode connected, but device is in dual mode. Please adjust settings."
-    }
-    if(n48.val==4)
-    {
-      t13.txt="Foot pedal not assigned."
-    }
-    if(n48.val==5)
-    {
-      t13.txt="Bipolar tip short-circuited, overload detected. Power cut. Please restart the device."
-    }
-    if(n48.val==6)
-    {
-      t13.txt="Monopolar 1 terminal short-circuited, overload detected. Please restart the device."
-    }
-    if(n48.val==7)
-    {
-      t13.txt="Monopolar 2 terminal short-circuited, overload detected. Please restart the device."
-    }
-    if(n48.val==8)
-    {
-      t13.txt="Bipolar module failed. Power shut down. Contact technical service."
-    }
-    if(n48.val==9)
-    {
-      t13.txt="Monopolar module failed. Power shut down. Contact technical service."
-    }
-    if(n48.val==10)
-    {
-      t13.txt="High voltage power module failed. Contact technical service."
-    }
-    if(n48.val==11)
-    {
-      t13.txt="RF low power module failed. Contact technical service."
-    }
-    if(n48.val==12)
-    {
-      t13.txt="Radio frequency module failed. Power shut down. Contact technical service."
-    }
-    if(n48.val==13)
-    {
-      t13.txt="Foot pedal selected. Buttons pressed on monopolar pen."
-    }
-    if(n48.val==14)
-    {
-      t13.txt="Cut and coag buttons pressed simultaneously on dual foot pedal."
-    }
-    //--------------------------------------------------------------------------------------------------------------------------
-    if(n54.val==1)
-    {
-      t14.txt="Please check the contact between the skin and the neutral electrode."
-    }
-    if(n54.val==2)
-    {
-      t14.txt="Single neutral electrode selected. Please check that only one is connected."
-    }
-    if(n54.val==3)
-    {
-      t14.txt="Single neutral electrode connected, but device is in dual mode. Please adjust settings."
-    }
-    if(n54.val==4)
-    {
-      t14.txt="Foot pedal not assigned."
-    }
-    if(n54.val==5)
-    {
-      t14.txt="Bipolar tip short-circuited, overload detected. Power cut. Please restart the device."
-    }
-    if(n54.val==6)
-    {
-      t14.txt="Monopolar 1 terminal short-circuited, overload detected. Please restart the device."
-    }
-    if(n54.val==7)
-    {
-      t14.txt="Monopolar 2 terminal short-circuited, overload detected. Please restart the device."
-    }
-    if(n54.val==8)
-    {
-      t14.txt="Bipolar module failed. Power shut down. Contact technical service."
-    }
-    if(n54.val==9)
-    {
-      t14.txt="Monopolar module failed. Power shut down. Contact technical service."
-    }
-    if(n54.val==10)
-    {
-      t14.txt="High voltage power module failed. Contact technical service."
-    }
-    if(n54.val==11)
-    {
-      t14.txt="RF low power module failed. Contact technical service."
-    }
-    if(n54.val==12)
-    {
-      t14.txt="Radio frequency module failed. Power shut down. Contact technical service."
-    }
-    if(n54.val==13)
-    {
-      t14.txt="Foot pedal selected. Buttons pressed on monopolar pen."
-    }
-    if(n54.val==14)
-    {
-      t14.txt="Cut and coag buttons pressed simultaneously on dual foot pedal."
-    }
-    //---------------------------------------------------------------------------------------------------------------------------
-    if(n60.val==1)
-    {
-      t15.txt="Please check the contact between the skin and the neutral electrode."
-    }
-    if(n60.val==2)
-    {
-      t15.txt="Single neutral electrode selected. Please check that only one is connected."
-    }
-    if(n60.val==3)
-    {
-      t15.txt="Single neutral electrode connected, but device is in dual mode. Please adjust settings."
-    }
-    if(n60.val==4)
-    {
-      t15.txt="Foot pedal not assigned."
+    adres.val=i.val
+    adres.val*=24
+    adres.val+=150
+    repo code.val,adres.val
+    msg.txt=""
+    if(1==S0_acilma.dil.val)
+    {
+      if(1==code.val)
+      {
+        msg.txt="Lütfen cilt ile nötr elektrot (hasta plakası) arasındaki teması kontrol edin."
+      }
+      if(2==code.val)
+      {
+        msg.txt="Tek nötr elektrot seçtiniz. Tek nötr elektrot takılı olduğunu kontrol edin."
+      }
+      if(3==code.val)
+      {
+        msg.txt="Tek nötr elektrot takılı, ancak cihaz çift modda. Lütfen ayarları buna göre düzeltin."
+      }
+      if(4==code.val)
+      {
+        msg.txt="Ayak pedalı atanmamış."
+      }
+      if(5==code.val)
+      {
+        msg.txt="Bipolar uç kısa devre yaptı, aşırı yük algılandı. Enerji kesildi. Cihazı yeniden başlatın."
+      }
+      if(6==code.val)
+      {
+        msg.txt="Monopolar 1 terminali kısa devre yaptı, aşırı yük algılandı. Cihazı yeniden başlatın."
+      }
+      if(7==code.val)
+      {
+        msg.txt="Monopolar 2 terminali kısa devre yaptı, aşırı yük algılandı. Cihazı yeniden başlatın."
+      }
+      if(8==code.val)
+      {
+        msg.txt="Bipolar modülü arızalandı. Güç kapatıldı. Teknik servis ile iletişime geçin."
+      }
+      if(9==code.val)
+      {
+        msg.txt="Monopolar modülü arızalandı. Güç kapatıldı. Teknik servis ile iletişime geçin."
+      }
+      if(10==code.val)
+      {
+        msg.txt="Yüksek voltaj güç modülü arızalandı. Teknik servis ile iletişime geçin."
+      }
+      if(11==code.val)
+      {
+        msg.txt="Radyo frekans düşük güç modülü arızalandı. Teknik servis ile iletişime geçin."
+      }
+      if(12==code.val)
+      {
+        msg.txt="Radyo frekans modülü arızalandı. Güç kapatıldı. Teknik servis ile iletişime geçin."
+      }
+    }
+    if(2==S0_acilma.dil.val)
+    {
+      if(1==code.val)
+      {
+        msg.txt="Please check the contact between the skin and the neutral electrode (patient plate)."
+      }
+      if(2==code.val)
+      {
+        msg.txt="Single neutral electrode selected. Please check that only one is connected."
+      }
+      if(3==code.val)
+      {
+        msg.txt="Single neutral electrode connected, but device is in dual mode. Please adjust settings."
+      }
+      if(4==code.val)
+      {
+        msg.txt="Foot pedal not assigned."
+      }
+      if(5==code.val)
+      {
+        msg.txt="Bipolar tip short-circuited, overload detected. Power cut. Please restart the device."
+      }
+      if(6==code.val)
+      {
+        msg.txt="Monopolar 1 terminal short-circuited, overload detected. Please restart the device."
+      }
+      if(7==code.val)
+      {
+        msg.txt="Monopolar 2 terminal short-circuited, overload detected. Please restart the device."
+      }
+      if(8==code.val)
+      {
+        msg.txt="Bipolar module failed. Power shut down. Contact technical service."
+      }
+      if(9==code.val)
+      {
+        msg.txt="Monopolar module failed. Power shut down. Contact technical service."
+      }
+      if(10==code.val)
+      {
+        msg.txt="High voltage power module failed. Contact technical service."
+      }
+      if(11==code.val)
+      {
+        msg.txt="RF low power module failed. Contact technical service."
+      }
+      if(12==code.val)
+      {
+        msg.txt="Radio frequency module failed. Power shut down. Contact technical service."
+      }
     }
-    if(n60.val==5)
+    if(0==i.val)
     {
-      t15.txt="Bipolar tip short-circuited, overload detected. Power cut. Please restart the device."
+      t6.txt=msg.txt
     }
-    if(n60.val==6)
+    if(1==i.val)
     {
-      t15.txt="Monopolar 1 terminal short-circuited, overload detected. Please restart the device."
+      t7.txt=msg.txt
     }
-    if(n60.val==7)
+    if(2==i.val)
     {
-      t15.txt="Monopolar 2 terminal short-circuited, overload detected. Please restart the device."
+      t8.txt=msg.txt
     }
-    if(n60.val==8)
+    if(3==i.val)
     {
-      t15.txt="Bipolar module failed. Power shut down. Contact technical service."
+      t9.txt=msg.txt
     }
-    if(n60.val==9)
+    if(4==i.val)
     {
-      t15.txt="Monopolar module failed. Power shut down. Contact technical service."
+      t10.txt=msg.txt
     }
-    if(n60.val==10)
+    if(5==i.val)
     {
-      t15.txt="High voltage power module failed. Contact technical service."
+      t11.txt=msg.txt
     }
-    if(n60.val==11)
+    if(6==i.val)
     {
-      t15.txt="RF low power module failed. Contact technical service."
+      t12.txt=msg.txt
     }
-    if(n60.val==12)
+    if(7==i.val)
     {
-      t15.txt="Radio frequency module failed. Power shut down. Contact technical service."
+      t13.txt=msg.txt
     }
-    if(n60.val==13)
+    if(8==i.val)
     {
-      t15.txt="Foot pedal selected. Buttons pressed on monopolar pen."
+      t14.txt=msg.txt
     }
-    if(n60.val==14)
+    if(9==i.val)
     {
-      t15.txt="Cut and coag buttons pressed simultaneously on dual foot pedal."
+      t15.txt=msg.txt
     }
   }
 

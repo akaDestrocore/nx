@@ -97,6 +97,6 @@ on b1.down:
   play 0,0,0
   delay=120
   USER_MODE.val=basilan_mod.val
-  wepo USER_MODE.val,97
+  wepo USER_MODE.val,93
   printh 65 10 11 01 FF FF FF
   //page page1

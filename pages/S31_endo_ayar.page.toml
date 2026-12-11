@@ -404,3 +404,15 @@ sta = 3
 font = "CONSOLAS32"
 bco = "#dedfde"
 pco = "#dedfde"
+
+[[component]]
+name = "b10"
+type = "button"
+x = 900
+y = 350
+w = 53
+h = 51
+sta = 2
+pic = "picture-0015"
+pic2 = "picture-0015"
+txt = ""

@@ -1304,7 +1304,6 @@ on b13.down:
       b11.txt=prog_isim.txt
     }
   }
-  play 0,0,0
 
 on b15.down:
   sys0=basilan_prog.val

@@ -296,3 +296,15 @@ vid = "sound-00"
 en = 0
 tim = 100
 stim = 1000
+
+[[component]]
+name = "maxW"
+type = "variable"
+
+[[component]]
+name = "halfW"
+type = "variable"
+
+[[component]]
+name = "sonuc"
+type = "variable"

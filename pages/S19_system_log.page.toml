@@ -1026,3 +1026,28 @@ vid = "sound-00"
 en = 0
 tim = 100
 stim = 1000
+
+[[component]]
+name = "i"
+type = "variable"
+
+[[component]]
+name = "adres"
+type = "variable"
+
+[[component]]
+name = "code"
+type = "variable"
+
+[[component]]
+name = "msg"
+type = "text"
+x = 479
+y = 558
+w = 64
+h = 42
+sta = 3
+font = "consolas18"
+xcen = 0
+txt = ""
+txt_maxl = 140

@@ -83,4 +83,4 @@ on bt0.down:
     volume=0
   }
   play 0,0,0
-  delay=100
+  delay=170
