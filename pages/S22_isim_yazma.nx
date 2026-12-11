@@ -118,172 +118,340 @@ on b1.down:
   page S21_prog_sec
 
 on b2.down:
-  t1.txt=t1.txt+"1"
-  play 0,0,0
+  keyChar.txt="1"
+  click bType,1
+
+on b2.up:
+  tmKey.en=0
 
 on b3.down:
-  t1.txt=t1.txt+"2"
-  play 0,0,0
+  keyChar.txt="2"
+  click bType,1
+
+on b3.up:
+  tmKey.en=0
 
 on b4.down:
-  t1.txt=t1.txt+"3"
-  play 0,0,0
+  keyChar.txt="3"
+  click bType,1
+
+on b4.up:
+  tmKey.en=0
 
 on b5.down:
-  t1.txt=t1.txt+"4"
-  play 0,0,0
+  keyChar.txt="4"
+  click bType,1
+
+on b5.up:
+  tmKey.en=0
 
 on b6.down:
-  t1.txt=t1.txt+"5"
-  play 0,0,0
+  keyChar.txt="5"
+  click bType,1
+
+on b6.up:
+  tmKey.en=0
 
 on b7.down:
-  t1.txt=t1.txt+"6"
-  play 0,0,0
+  keyChar.txt="6"
+  click bType,1
+
+on b7.up:
+  tmKey.en=0
 
 on b8.down:
-  t1.txt=t1.txt+"7"
-  play 0,0,0
+  keyChar.txt="7"
+  click bType,1
+
+on b8.up:
+  tmKey.en=0
 
 on b9.down:
-  t1.txt=t1.txt+"8"
-  play 0,0,0
+  keyChar.txt="8"
+  click bType,1
+
+on b9.up:
+  tmKey.en=0
 
 on b10.down:
-  t1.txt=t1.txt+"9"
-  play 0,0,0
+  keyChar.txt="9"
+  click bType,1
+
+on b10.up:
+  tmKey.en=0
 
 on b11.down:
-  t1.txt=t1.txt+"0"
-  play 0,0,0
+  keyChar.txt="0"
+  click bType,1
+
+on b11.up:
+  tmKey.en=0
 
 on b12.down:
-  t1.txt=t1.txt+"Q"
-  play 0,0,0
+  keyChar.txt="Q"
+  click bType,1
+
+on b12.up:
+  tmKey.en=0
 
 on b13.down:
-  t1.txt=t1.txt+"W"
-  play 0,0,0
+  keyChar.txt="W"
+  click bType,1
+
+on b13.up:
+  tmKey.en=0
 
 on b14.down:
-  t1.txt=t1.txt+"E"
-  play 0,0,0
+  keyChar.txt="E"
+  click bType,1
+
+on b14.up:
+  tmKey.en=0
 
 on b15.down:
-  t1.txt=t1.txt+"R"
-  play 0,0,0
+  keyChar.txt="R"
+  click bType,1
+
+on b15.up:
+  tmKey.en=0
 
 on b16.down:
-  t1.txt=t1.txt+"T"
-  play 0,0,0
+  keyChar.txt="T"
+  click bType,1
+
+on b16.up:
+  tmKey.en=0
 
 on b17.down:
-  t1.txt=t1.txt+"Y"
-  play 0,0,0
+  keyChar.txt="Y"
+  click bType,1
+
+on b17.up:
+  tmKey.en=0
 
 on b18.down:
-  t1.txt=t1.txt+"U"
-  play 0,0,0
+  keyChar.txt="U"
+  click bType,1
+
+on b18.up:
+  tmKey.en=0
 
 on b19.down:
-  t1.txt=t1.txt+"I"
-  play 0,0,0
+  keyChar.txt="I"
+  click bType,1
+
+on b19.up:
+  tmKey.en=0
 
 on b20.down:
-  t1.txt=t1.txt+"O"
-  play 0,0,0
+  keyChar.txt="O"
+  click bType,1
+
+on b20.up:
+  tmKey.en=0
 
 on b21.down:
-  t1.txt=t1.txt+"P"
-  play 0,0,0
+  keyChar.txt="P"
+  click bType,1
+
+on b21.up:
+  tmKey.en=0
 
 on b22.down:
-  t1.txt=t1.txt-1
-  play 0,0,0
+  keyChar.txt=""
+  click bType,1
+
+on b22.up:
+  tmKey.en=0
 
 on b23.down:
-  t1.txt=t1.txt+"A"
-  play 0,0,0
+  keyChar.txt="A"
+  click bType,1
+
+on b23.up:
+  tmKey.en=0
 
 on b24.down:
-  t1.txt=t1.txt+"S"
-  play 0,0,0
+  keyChar.txt="S"
+  click bType,1
+
+on b24.up:
+  tmKey.en=0
 
 on b25.down:
-  t1.txt=t1.txt+"D"
-  play 0,0,0
+  keyChar.txt="D"
+  click bType,1
+
+on b25.up:
+  tmKey.en=0
 
 on b26.down:
-  t1.txt=t1.txt+"F"
-  play 0,0,0
+  keyChar.txt="F"
+  click bType,1
+
+on b26.up:
+  tmKey.en=0
 
 on b27.down:
-  t1.txt=t1.txt+"G"
-  play 0,0,0
+  keyChar.txt="G"
+  click bType,1
+
+on b27.up:
+  tmKey.en=0
 
 on b28.down:
-  t1.txt=t1.txt+"H"
-  play 0,0,0
+  keyChar.txt="H"
+  click bType,1
+
+on b28.up:
+  tmKey.en=0
 
 on b29.down:
-  t1.txt=t1.txt+"J"
-  play 0,0,0
+  keyChar.txt="J"
+  click bType,1
+
+on b29.up:
+  tmKey.en=0
 
 on b30.down:
-  t1.txt=t1.txt+"K"
-  play 0,0,0
+  keyChar.txt="K"
+  click bType,1
+
+on b30.up:
+  tmKey.en=0
 
 on b31.down:
-  t1.txt=t1.txt+"L"
-  play 0,0,0
+  keyChar.txt="L"
+  click bType,1
+
+on b31.up:
+  tmKey.en=0
 
 on b32.down:
-  t1.txt=t1.txt+"-"
-  play 0,0,0
+  keyChar.txt="-"
+  click bType,1
+
+on b32.up:
+  tmKey.en=0
 
 on b33.down:
+  //click bType,1
   play 0,0,0
+
+on b33.up:
+  //tmKey.en=0
 
 on b34.down:
-  t1.txt=t1.txt+"!"
-  play 0,0,0
+  keyChar.txt="!"
+  click bType,1
+
+on b34.up:
+  tmKey.en=0
 
 on b35.down:
-  t1.txt=t1.txt+"Z"
-  play 0,0,0
+  keyChar.txt="Z"
+  click bType,1
+
+on b35.up:
+  tmKey.en=0
 
 on b36.down:
-  t1.txt=t1.txt+"X"
-  play 0,0,0
+  keyChar.txt="X"
+  click bType,1
+
+on b36.up:
+  tmKey.en=0
 
 on b37.down:
-  t1.txt=t1.txt+"C"
-  play 0,0,0
+  keyChar.txt="C"
+  click bType,1
+
+on b37.up:
+  tmKey.en=0
 
 on b38.down:
-  t1.txt=t1.txt+"V"
-  play 0,0,0
+  keyChar.txt="V"
+  click bType,1
+
+on b38.up:
+  tmKey.en=0
 
 on b39.down:
-  t1.txt=t1.txt+"B"
-  play 0,0,0
+  keyChar.txt="B"
+  click bType,1
+
+on b39.up:
+  tmKey.en=0
 
 on b40.down:
-  t1.txt=t1.txt+"N"
-  play 0,0,0
+  keyChar.txt="N"
+  click bType,1
+
+on b40.up:
+  tmKey.en=0
 
 on b41.down:
-  t1.txt=t1.txt+"M"
-  play 0,0,0
+  keyChar.txt="M"
+  click bType,1
+
+on b41.up:
+  tmKey.en=0
 
 on b42.down:
-  t1.txt=t1.txt+","
-  play 0,0,0
+  keyChar.txt=","
+  click bType,1
+
+on b42.up:
+  tmKey.en=0
 
 on b43.down:
-  t1.txt=t1.txt+"."
-  play 0,0,0
+  keyChar.txt="."
+  click bType,1
+
+on b43.up:
+  tmKey.en=0
 
 on b44.down:
-  t1.txt=t1.txt+" "
+  keyChar.txt=" "
+  click bType,1
+
+on b44.up:
+  tmKey.en=0
+
+on tmKey.timer:
+  // Hiçbir temas olmadığında tch0 değeri 0 dır
+  if(0==tch0)
+  {
+    tmKey.en=0
+  }else
+  {
+    tmKey.tim=80
+    if(""==keyChar.txt)
+    {
+      t1.txt-=1
+    }else
+    {
+      strlen t1.txt,sys0
+      if(20>sys0)
+      {
+        t1.txt+=keyChar.txt
+      }
+    }
+  }
+
+on bType.down:
+  // boş keyChar Backspace tuşu anlamına gelir
+  if(""==keyChar.txt)
+  {
+    t1.txt-=1
+  }else
+  {
+    strlen t1.txt,sys0
+    if(20>sys0)
+    {
+      t1.txt+=keyChar.txt
+    }
+  }
   play 0,0,0
+  tmKey.tim=500
+  tmKey.en=1

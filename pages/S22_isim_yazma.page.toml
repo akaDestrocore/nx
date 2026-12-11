@@ -410,7 +410,7 @@ type = "button"
 x = 709
 y = 301
 w = 60
-h = 60
+h = 57
 sta = 3
 txt = ""
 txt_maxl = 0
@@ -581,3 +581,27 @@ vid = "sound-00"
 en = 0
 tim = 100
 stim = 1000
+
+[[component]]
+name = "keyChar"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "tmKey"
+type = "timer"
+tim = 500
+en = 0
+
+[[component]]
+name = "bType"
+type = "button"
+x = 0
+y = 599
+w = 2
+h = 2
+sta = 3
+txt = ""
+txt_maxl = 0
